@@ -130,6 +130,7 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 </style>
 
 <script src="spe.js"></script>
+<script src="patch.js"></script>
 <script>
 {
 /* ---------- DONNÉES ---------- */
@@ -524,7 +525,15 @@ const PHA=[
 ];
 PHA.forEach(([n,cl,t,p,ei,ci,an],i)=>F.push({id:"m_"+i,k:"pharma",c:cl.split(" ")[0],t:n,cl,b:[["Classe",cl],["Demi-vie / cinétique",t],["Posologie urgence",p],["Effets indésirables",ei],...(ci?[["CI / précautions",ci]]:[]),...(an?[["Antidote",an]]:[])]}));
 
-if(typeof SPE!="undefined"){const rep=new Set(SPE_REP);for(let i=F.length-1;i>=0;i--)if(rep.has(F[i].id))F.splice(i,1);SPE.forEach(f=>F.push(f))}window.__T={F,openSheet:k=>openSheet(k)};
+if(typeof SPE!="undefined"){const rep=new Set(SPE_REP);for(let i=F.length-1;i>=0;i--)if(rep.has(F[i].id))F.splice(i,1);SPE.forEach(f=>F.push(f))}
+if(typeof PATCH!="undefined"){const gi=id=>F.findIndex(f=>f.id==id);PATCH.forEach(p=>{try{
+ if(p.op=="fiche"){const i=gi(p.f.id);i<0?F.push(p.f):F[i]=p.f;return}
+ const f=F[gi(p.id)];if(!f)return;let b=f.b.find(x=>x[0]==p.bloc);
+ if(p.op=="blk"){if(b){b[1]=p.items.join("|");return}const a=f.b.findIndex(x=>x[0]==p.after);f.b.splice(a<0?Math.max(1,f.b.length-1):a+1,0,[p.bloc,p.items.join("|")]);return}
+ if(!b){if(p.op=="add")f.b.splice(Math.max(0,f.b.length-1),0,b=[p.bloc,""]);else return}
+ const it=b[1]?b[1].split("|"):[],k=p.old!=null?it.indexOf(p.old):-1;
+ if(p.op=="add")it.push(p.new);else if(k>=0){p.op=="del"?it.splice(k,1):it[k]=p.new}
+ b[1]=it.join("|")}catch(e){}})}window.__T={F,openSheet:k=>openSheet(k)};
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]="Règle : toute réanimation qui débute = appel immédiat du senior ou de la réa (amines, IOT, VNI, remplissage massif, ACR, transfusion)|"+b[1]}));
 /* ---------- ÉTAT ---------- */
 const $=s=>document.querySelector(s),V=$("#view");
