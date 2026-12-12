@@ -534,6 +534,7 @@ if(typeof PATCH!="undefined"){const gi=id=>F.findIndex(f=>f.id==id);PATCH.forEac
  const it=b[1]?b[1].split("|"):[],k=p.old!=null?it.indexOf(p.old):-1;
  if(p.op=="add")it.push(p.new);else if(k>=0){p.op=="del"?it.splice(k,1):it[k]=p.new}
  b[1]=it.join("|")}catch(e){}})}window.__T={F,openSheet:k=>openSheet(k)};
+F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]=b[1].split("|").filter(x=>!/^(Règle : toute réanimation|Toute réanimation qui débute)/.test(x)).join("|")}));
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]="Règle : toute réanimation qui débute = appel immédiat du senior ou de la réa (amines, IOT, VNI, remplissage massif, ACR, transfusion)|"+b[1]}));
 /* ---------- ÉTAT ---------- */
 const $=s=>document.querySelector(s),V=$("#view");
