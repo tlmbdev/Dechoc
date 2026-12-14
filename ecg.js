@@ -2,7 +2,7 @@
 window.ECG=(function(){
 "use strict";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("udp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("udp_"+k));if(v==null)return d;if(d!=null&&(Array.isArray(d)!==Array.isArray(v)||typeof v!==typeof d))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
 const SRC={tab:"https://www.e-cardiogram.com/sca-st-academiques/",sub:"https://www.e-cardiogram.com/sca-st-subtiles/",eq:"https://www.e-cardiogram.com/sca-non-st-2-equivalents-st/",vr:"https://www.e-cardiogram.com/sca-non-st-st-diffus-avec-st-vr/",esc:"https://academic.oup.com/eurheartj/article/44/38/3720/7243210",sgar:"https://litfl.com/sgarbossa-criteria-ecg-library/",asl:"https://litfl.com/aslanger-pattern/",peri:"https://litfl.com/pericarditis-ecg-library/",ber:"https://litfl.com/benign-early-repolarisation-ecg-library/",lvh:"https://litfl.com/left-ventricular-hypertrophy-lvh-ecg-library/",rbbb:"https://litfl.com/right-bundle-branch-block-rbbb-ecg-library/",k:"https://litfl.com/hyperkalaemia-ecg-library/",brug:"https://litfl.com/brugada-syndrome-ecg-library/",anev:"https://litfl.com/left-ventricular-aneursym-ecg-library/"};
 
 /* ---------- morphologie normale par dérivation (mm, 10 mm/mV) ---------- */

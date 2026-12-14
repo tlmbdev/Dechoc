@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Petit Déchoc">
 <meta name="theme-color" content="#0b1417">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <title>Le Petit Déchoc</title>
 <style>
@@ -16,25 +18,26 @@
    PICTURE: l'outil lui-même — recherche, fiches, calculs en direct
    COLOUR+TYPE: fond nuit ardoise, rouge signal, sarcelle support ; system-ui (hors ligne)
    LAYOUT: barre de recherche en haut, onglets en bas, fiches en feuille plein écran */
-:root{color-scheme:light dark;--bg:light-dark(#f2f4f5,#0b1417);--card:light-dark(#fff,#132125);--ink:light-dark(#0d1b1e,#e8eff0);--mut:light-dark(#5a6b70,#8fa3a8);--line:light-dark(#dde3e5,#22363b);--red:#e4002b;--teal:light-dark(#0b6e69,#3cc3b6);--ok:light-dark(#0b6e69,#3cc3b6);--warn:light-dark(#b45309,#f0a040)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f5,#0b1417);--card:light-dark(#fff,#132125);--ink:light-dark(#0d1b1e,#e8eff0);--mut:light-dark(#5a6b70,#8fa3a8);--line:light-dark(#dde3e5,#22363b);--fld:light-dark(#a9b6ba,#3d5a60);--red:light-dark(#c4002a,#ff6b81);--red-fill:#d70028;--teal:light-dark(#0b6e69,#3cc3b6);--ok:light-dark(#0b6e69,#3cc3b6);--warn:light-dark(#b45309,#f0a040)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.blk a{color:var(--red);text-decoration:underline;word-break:break-word}.blk .host{color:var(--mut);font-size:12px}.blk.src li{font-size:13px}.lnk.in{display:inline;padding:0;margin:0;font:inherit;color:var(--red);text-decoration:underline;background:none;border:0}
+.blk a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}.blk .host{color:var(--mut);font-size:12px}.blk.src li{font-size:13px}.lnk.in{display:inline;padding:0;margin:0;font:inherit;color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;background:none;border:0;min-height:0;cursor:pointer}
 </style>
 </head>
 <body>
 <style>
+.top::before,.shd::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0b1417}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.brand h1{font-size:22px;font-weight:800;letter-spacing:-.01em}.brand h1 b{color:var(--red)}.brand small{color:var(--mut);font-size:13px}
-.srch{display:flex;gap:8px}.srch input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brand h1{white-space:nowrap;font-size:22px;font-weight:800;letter-spacing:-.01em}.brand h1 b{color:var(--red)}.brand small{color:var(--mut);font-size:13px;flex:1;line-height:1.2}
+.srch{display:flex;gap:8px}.srch input{flex:1;height:44px;border-radius:12px;border:1px solid var(--fld);background:var(--card);padding:0 14px;font-size:16px}
 .srch input:focus,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.wt{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;height:44px}.wt input{width:64px;border:0;background:none;font-size:16px;text-align:right}.wt span{color:var(--mut);font-size:13px}
+.wt{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--fld);border-radius:12px;padding:0 10px;height:44px}.wt input{width:64px;border:0;background:none;font-size:16px;text-align:right}.wt span{color:var(--mut);font-size:13px}
 main{padding:14px 16px;max-width:820px;margin:0 auto}
-.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.seg button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px}.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.seg button{flex:none;min-height:44px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px}.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list{display:grid;gap:8px}
 .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}
 .it .tg{flex:none;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:2px 7px}.it .tt{flex:1;font-weight:600}.it .sb{display:block;font-weight:400;color:var(--mut);font-size:13px}
@@ -43,14 +46,14 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .empty{color:var(--mut);padding:24px 4px;text-align:center}
 </style>
 <header class="top">
-  <div class="brand"><h1>Le Petit <b>Déchoc</b></h1><small>par Dr Lombe · hors ligne</small></div>
-  <div class="srch"><input id="q" type="search" placeholder="Rechercher : EP, kétamine, Wells, FAST…" autocomplete="off"><label class="wt" id="wt"><input id="w" type="text" inputmode="decimal" autocomplete="off" value="70" aria-label="Poids en kg"><span>kg</span></label></div>
-  <div class="wmsg" id="wmsg" hidden></div>
+  <div class="brand"><h1>Le Petit <b>Déchoc</b></h1><small>par Dr Lombe · hors ligne</small><button id="thm" class="st thm" type="button" aria-label="Thème : automatique">◐</button></div>
+  <div class="srch"><input id="q" type="search" placeholder="EP, kéta, Wells, FAST…" aria-label="Rechercher" autocomplete="off"><label class="wt" id="wt"><input id="w" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" value="70" aria-label="Poids en kg"><span>kg</span></label></div>
+  <div class="wmsg" id="wmsg" role="status" hidden></div>
 </header>
 
 <style>
 .sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .22s ease;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.sheet.open{transform:none}
-.shd{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;border-bottom:1px solid var(--line)}
+.shd{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;border-bottom:1px solid var(--line)}
 .shd .x{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}.shd h2{flex:1;font-size:20px}
 .sbody{padding:14px 16px;max-width:820px;margin:0 auto}
 .blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.blk h3{font-size:14px;color:var(--teal);margin-bottom:6px}
@@ -59,7 +62,7 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 </style>
 <main id="view"></main>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="shd"><button class="x" id="close" aria-label="Fermer">‹</button><h2 id="stitle"></h2><button class="st" id="sfav" aria-label="Favori">☆</button></div><div class="sbody" id="sbody"></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" inert><div class="shd"><button class="x" id="close" aria-label="Fermer">‹</button><h2 id="stitle" tabindex="-1"></h2><button class="st" id="sfav" aria-label="Favori">☆</button></div><div class="sbody" id="sbody"></div></div>
 
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -81,11 +84,13 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 <style>
 .score .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.score .row:first-child{border-top:0}
 .score .row label{flex:1}.score input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}
-.score select{max-width:55%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px}
+.score select{max-width:55%;font-size:16px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px}
 .res{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:light-dark(#0d1b1e,#1f3439);color:#f2f6f7;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-top:10px}
 .res b{font-size:clamp(30px,8vw,42px);line-height:1}.res span{font-size:14px}
 .sheet .res{bottom:12px}
 .dose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dose .fv{grid-column:1/-1;font-weight:800;font-size:17px;line-height:1.3;color:var(--red);font-variant-numeric:tabular-nums}.dose.fx .v:empty{display:none}.dose.nx{opacity:.85;border-style:dashed}.dose.nx .fv{color:var(--mut);font-size:14px;font-weight:600}.dose.ped{border-left:4px solid var(--teal)}
+.dose .v{max-width:min(50vw,360px)}.dose .n{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}.dose .v small{white-space:normal}
 .dose .n{font-weight:700}.dose .v{font-weight:800;color:var(--red);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dose .i{color:var(--mut);font-size:13px;grid-column:1/-1}.dose .v small{display:block;color:var(--mut);font-weight:500;font-size:12px}
 .rx{white-space:pre-wrap;font:15px/1.6 system-ui;margin:0}.btn.ok{background:var(--teal)}
 .dwarn{font-size:13px;color:var(--warn);margin:0 2px 12px}
@@ -99,7 +104,7 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
 .exp{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);font-size:15px}
-.btn{height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn{height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--red-fill);color:#fff;font-weight:700;cursor:pointer}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .stat{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.stat:first-child{border-top:0}
 .stat .m{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.stat .m i{display:block;height:100%;background:var(--teal)}.stat b{text-align:right;font-variant-numeric:tabular-nums}
@@ -108,24 +113,37 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hero button{min-height:76px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:650;font-size:14px;cursor:pointer;padding:8px}
 .hero button small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.hero button.r{background:var(--red);color:#fff;border-color:var(--red)}.hero button.r small{color:#ffd9df}
+.hero button.r{background:var(--red-fill);color:#fff;border-color:var(--red-fill)}.hero button.r small{color:#fff;opacity:.92}
 .hero button.q{background:var(--teal);color:light-dark(#fff,#04201d);border-color:var(--teal)}.hero button.q small{color:light-dark(#d5f3ef,#0b3b36)}
-.wt.bad{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.wmsg{margin-top:8px;font-size:13px;font-weight:600;color:var(--warn)}.wmsg.bad{color:var(--red)}
+.wt.bad{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.wt.def{border-style:dashed;border-color:var(--warn)}
+.wmsg{margin-top:8px;font-size:13px;font-weight:600;color:var(--warn)}.wmsg.bad{color:var(--red)}.wmsg.okw{color:var(--teal)}
 .blk.sen{border-color:var(--warn);border-left:4px solid var(--warn)}.blk.sen h3{color:var(--warn)}
-.blk.dz .dose{padding:8px 10px;border-radius:10px;background:var(--bg)}.blk.dz .i{font-size:12px}
+.blk.dz .dose{padding:8px 10px;border-radius:10px;background:var(--bg)}.blk.dz .i{font-size:13px}
 .blk.dz h3{display:flex;align-items:center;gap:6px;color:var(--red)}.blk.dz .list{gap:6px}
-.w2{width:64px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:right;padding:0 6px;font-size:16px;font-weight:700}
+.w2{width:64px;height:44px;border-radius:8px;border:1px solid var(--fld);background:var(--bg);text-align:right;padding:0 6px;font-size:16px;font-weight:700}
 .w2.bad{border-color:var(--red)}
-.lnk{border:0;background:none;color:var(--teal);font-weight:600;padding:8px 0;cursor:pointer;font-size:14px}
+.lnk{border:0;background:none;color:var(--teal);font-weight:600;padding:10px 0;min-height:44px;cursor:pointer;font-size:14px}
 .pse{grid-column:1/-1;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
-.pse input{width:52px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:right;padding:0 4px;font-size:16px}
-.pse select{height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.pse input{width:60px;height:44px;border-radius:8px;border:1px solid var(--fld);background:var(--bg);text-align:right;padding:0 4px;font-size:16px}
+.pse select{height:44px;border-radius:8px;border:1px solid var(--fld);background:var(--bg);font-size:16px}
 .pse b{color:var(--ink)}
 .mn{font-size:13px;color:var(--mut);margin:0 2px 10px}
 .seg.more{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
 .it .tg{min-width:62px;text-align:center}
-.seg.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}.seg.wrap button{height:34px;padding:0 12px}
+.seg.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}.seg.wrap button{min-height:44px;padding:0 12px}
+#ecgroot .seg,#simroot .seg{flex-wrap:nowrap;overflow-x:auto}
+#simroot button,#simroot select{min-height:44px}#simroot select,#ecgroot select{font-size:16px}
+.ecgsrc a,.blk.src a{display:inline-block;padding:10px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ecgbox svg{filter:brightness(.78) contrast(1.1)}}
+:root[data-theme=dark] .ecgbox svg{filter:brightness(.78) contrast(1.1)}
+.qz .bar i{background:var(--red-fill)}
+.thm{margin-left:auto;font-size:22px;color:var(--ink)}
+.lnks{display:flex;flex-wrap:wrap;column-gap:18px}
+#stitle:focus{outline:none}
+.ver{font-size:12px;color:var(--mut)}
+#upd{display:block;width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:0;background:var(--teal);color:light-dark(#fff,#04201d);font-weight:700;font-size:14px;cursor:pointer}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:8px;padding:1px 8px;margin-right:6px;color:var(--teal)}.lvl.av{color:var(--warn)}
+.vg h3{color:var(--red)}
 .glr[hidden]{display:none}
 </style>
 
@@ -175,7 +193,7 @@ const F=[
 {id:"sad",k:"soin",c:"Soins",t:"Sondage urinaire",b:[["CI","Urétrorragie, trauma du bassin → cathéter sus-pubien"],["Technique","Asepsie stricte, lubrifiant anesthésiant, ballonnet 10 mL d'eau stérile|Rétention : vidange complète, surveillance hématurie a vacuo"]]},
 {id:"sng",k:"soin",c:"Soins",t:"Sonde nasogastrique",b:[["Technique","Mesure nez → lobule de l'oreille → xiphoïde|Contrôle : RP ou aspiration (pH < 5)"],["CI","Fracture de la base du crâne, fracture faciale → voie orale"]]},
 {id:"pl",k:"soin",c:"Soins",t:"Ponction lombaire",b:[["Technique","Assis ou décubitus latéral, L3-L4 ou L4-L5 (ligne des crêtes iliaques = L4)|Aiguille 22G atraumatique de préférence|Tubes : bactériologie, biochimie (glucose + glycémie simultanée), cytologie, ± PCR"],["CI / précautions","HTIC suspectée (scanner avant), troubles de coagulation, infection locale"]]},
-{id:"isr",k:"soin",c:"Réa",t:"ISR : intubation en séquence rapide",b:[["Préparer","Score MACOCHA (onglet Scores) : ≥ 3 = intubation difficile prévisible → appeler un senior avant|Monitorage, capnographie, aspiration, vidéolaryngoscope, mandrin long béquillé, plan B (supraglottique, cricothyrotomie)|2 VVP, remplissage/noradré prêts si instable"],["Pré-oxygénation","3 min FiO2 1 ; VNI si hypoxémique ; O2 nasal haut débit en apnée"],["Induction","Kétamine 1-2 mg/kg ou étomidate 0,3 mg/kg|Choc : réduire la dose d'hypnotique, noradrénaline branchée avant l'induction|Rocuronium 1,2 mg/kg ou succinylcholine 1 mg/kg|Sugammadex 16 mg/kg disponible|Obèse : rocuronium au poids idéal, succinylcholine et sugammadex au poids réel, étomidate au poids ajusté"],["Échec : plan B","Désaturation < 95 % → arrêter la laryngoscopie, oxygéner (masque, supraglottique)|2 tentatives maximum, puis appeler de l'aide : vidéolaryngoscope, mandrin, supraglottique|Ni intubable ni oxygénable → cricothyrotomie"],["Après","Capno = preuve, auscultation, PEP, radio|Sédation d'entretien PSE : midazolam 0,03-0,2 mg/kg/h + sufentanil 0,2-2 µg/kg/h (réduire si hypovolémie ou âgé)|Pression du ballonnet, sonde gastrique, réglages du respirateur"],["Appeler le senior / la réa","MACOCHA ≥ 3, choc, hypoxémie sévère|2 laryngoscopies échouées"]]},
+{id:"isr",k:"soin",c:"Réa",t:"ISR : intubation en séquence rapide",b:[["Préparer","Score MACOCHA (onglet Scores) : ≥ 3 = intubation difficile prévisible → appeler un senior avant|Monitorage, capnographie, aspiration, vidéolaryngoscope, mandrin long béquillé, plan B (supraglottique, cricothyrotomie)|2 VVP, remplissage/noradré prêts si instable"],["Pré-oxygénation","3 min FiO2 1 ; VNI si hypoxémique ; O2 nasal haut débit en apnée"],["Induction","Kétamine 1-2 mg/kg ou étomidate 0,3 mg/kg|Choc : réduire la dose d'hypnotique, noradrénaline branchée avant l'induction|Rocuronium 1,2 mg/kg ou succinylcholine 1 mg/kg|Sugammadex 16 mg/kg disponible|Obèse : succinylcholine et sugammadex au poids réel ; hypnotiques et rocuronium selon le protocole local (poids idéal ou poids maigre)"],["Échec : plan B","Désaturation < 95 % → arrêter la laryngoscopie, oxygéner (masque, supraglottique)|2 tentatives maximum, puis appeler de l'aide : vidéolaryngoscope, mandrin, supraglottique|Ni intubable ni oxygénable → cricothyrotomie"],["Après","Capno = preuve, auscultation, PEP, radio|Sédation d'entretien PSE : midazolam 0,03-0,2 mg/kg/h + sufentanil 0,2-2 µg/kg/h (réduire si hypovolémie ou âgé)|Pression du ballonnet, sonde gastrique, réglages du respirateur"],["Appeler le senior / la réa","MACOCHA ≥ 3, choc, hypoxémie sévère|2 laryngoscopies échouées"]]},
 {id:"io",k:"soin",c:"Réa",t:"Voie intra-osseuse",b:[["Sites","Tibia proximal : 2 cm sous la TTA, face médiale|Humérus proximal (débit supérieur) : grosse tubérosité, bras en adduction, main sur le ventre"],["Technique","Lidocaïne 2 % 40 mg IO lente si conscient, rinçage 10 mL en bolus"]]},
 {id:"drain",k:"soin",c:"Réa",t:"Drainage thoracique",b:[["Site","Triangle de sécurité : bord latéral du grand pectoral, bord antérieur du grand dorsal, 5e EIC|Bord supérieur de la côte inférieure"],["Technique","Anesthésie locale large, dissection mousse, doigt dans la plèvre, drain dirigé vers l'apex (air) ou en bas (liquide)"]]},
 {id:"cee",k:"soin",c:"Réa",t:"Cardioversion électrique",b:[["Énergie (biphasique)","FA : 120-200 J synchronisé|Flutter, TSV : 70-120 J|TV avec pouls : 120-150 J"],["Technique","Sédation (propofol titré ou étomidate), mode SYNCHRO vérifié avant chaque choc, palettes antéro-latérales ou antéro-postérieures"]]},
@@ -201,7 +219,7 @@ const F=[
 {id:"fast",k:"echo",c:"Trauma",t:"eFAST",fig:"fast",b:[["Fenêtres","1 Hépato-rénal (Morison) — regarder la pointe du foie|2 Spléno-rénal — sonde plus postérieure et haute|3 Pelvis : rétro-vésical / Douglas (vessie pleine)|4 Sous-xiphoïde : épanchement péricardique|5-6 Plèvres antérieures : glissement (PNO) ; bases : épanchement"],["Interprétation","Positif + instable → bloc / radiologie interventionnelle|Négatif n'exclut pas : sensibilité limitée (~200-250 mL), rétropéritoine invisible → répéter"]]},
 {id:"poumon",k:"echo",c:"Poumon",t:"Échographie pleuro-pulmonaire",b:[["Sémiologie","Lignes A : horizontales, répétition de la plèvre (normal ou PNO)|Lignes B : verticales depuis la plèvre jusqu'au bas de l'écran, effacent les A ; ≥ 3/espace = syndrome interstitiel|Glissement pleural ; TM : bord de mer (normal) vs code-barres (absence)|Point poumon : 100 % spécifique de PNO|Pouls pulmonaire : plèvres au contact, élimine un PNO à cet endroit"],["Pathologie","Consolidation : aspect tissulaire, bronchogramme aérien dynamique = pneumonie (statique : atélectasie)|Épanchement : anéchogène, signe de la sinusoïde en TM, signe du quadrilatère"],["Sonde","Linéaire (plèvre, PNO) ou convexe/phased array (bases, consolidation)"]]},
 {id:"blue",k:"echo",c:"Poumon",t:"Protocole BLUE (dyspnée)",b:[["Profils","Profil B (lignes B antérieures bilatérales + glissement) → OAP|Profil A + TVP → EP|Profil A sans TVP + PLAPS → pneumonie|Profil A sans TVP sans PLAPS → asthme / BPCO|Profil A' (sans glissement) + point poumon → PNO|Profil B' (B sans glissement), A/B (asymétrique), C (consolidation antérieure) → pneumonie"],["PLAPS","Posterolateral Alveolar and/or Pleural Syndrome : point postéro-latéral"]]},
-{id:"coeur",k:"echo",c:"Cœur",t:"Cœur POCUS",b:[["Fenêtres","Parasternale grand axe et petit axe, apicale 4 cavités, sous-costale"],["Questions","FEVG visuelle : normale / altérée / effondrée, hyperkinésie|Épanchement péricardique : en avant de l'aorte descendante en PSGA (pleural : en arrière)|Tamponnade : collapsus OD télésystolique (précoce), VD protodiastolique (spécifique), VCI pléthorique|VD : VD/VG > 1 en 4C, septum paradoxal (D en petit axe), TAPSE < 17 mm, signe de McConnell"]]},
+{id:"coeur",k:"echo",c:"Cœur",t:"Cœur POCUS",b:[["Fenêtres","Parasternale grand axe et petit axe, apicale 4 cavités, sous-costale"],["Questions","FEVG visuelle : normale / altérée / effondrée, hyperkinésie|Épanchement péricardique : en avant de l'aorte descendante en PSGA (pleural : en arrière)|Tamponnade : collapsus OD télédiastolique (précoce), VD protodiastolique (spécifique), VCI pléthorique|VD : VD/VG > 1 en 4C, septum paradoxal (D en petit axe), TAPSE < 17 mm, signe de McConnell"]]},
 {id:"vci",k:"echo",c:"Cœur",t:"Veine cave inférieure",b:[["Mesure","Sous-costale, axe long, 1-2 cm de l'abouchement dans l'OD"],["Ventilation spontanée","< 2,1 cm et collapsus > 50 % → POD ~ 3 mmHg|> 2,1 cm et collapsus < 50 % → POD ~ 15 mmHg|Sinon intermédiaire ~ 8 mmHg"],["Limites","Ventilation mécanique, HTAP, IT, pression abdominale, effort inspiratoire : prudence"]]},
 {id:"rush",k:"echo",c:"Choc",t:"RUSH (choc indifférencié)",b:[["Pump","Contractilité, épanchement/tamponnade, dilatation VD"],["Tank","VCI, eFAST (pertes), lignes B, épanchements"],["Pipes","Aorte (anévrisme, dissection), TVP"],["Lecture","Hypovolémique : VCI plate, cœur hyperkinétique|Cardiogénique : FEVG effondrée, lignes B, VCI dilatée|Obstructif : tamponnade, VD dilaté, PNO|Distributif : hyperkinésie, VCI normale/plate"]]},
 {id:"aorte",k:"echo",c:"Vasculaire",t:"Aorte abdominale",b:[["Technique","Sonde convexe, coupes transversales du diaphragme à la bifurcation + longitudinale|Mesure externe-externe, perpendiculaire à l'axe"],["Seuils","≥ 3 cm = anévrisme|Rupture souvent rétropéritonéale : la FAST peut être négative → AAA + douleur + choc = chirurgie vasculaire"]]},
@@ -215,7 +233,7 @@ const F=[
 ];
 
 const SC=[
-{id:"gcs",t:"Glasgow",d:"Niveau de conscience",it:[{l:"Yeux",o:[["Spontanée",4],["Au bruit",3],["À la douleur",2],["Aucune",1]]},{l:"Verbal",o:[["Orienté",5],["Confus",4],["Inapproprié",3],["Incompréhensible",2],["Aucune",1]]},{l:"Moteur",o:[["Obéit",6],["Localise la douleur",5],["Évitement",4],["Décortication",3],["Décérébration",2],["Aucune",1]]}],r:s=>s<=8?"≤ 8 : coma, protection des voies aériennes":s<=12?"9-12 : modéré":"13-15 : léger"},
+{id:"gcs",t:"Glasgow",d:"Niveau de conscience",it:[{l:"Yeux",o:[["Spontanée",4],["Au bruit",3],["À la pression",2],["Aucune",1]]},{l:"Verbal",o:[["Orienté",5],["Confus",4],["Inapproprié",3],["Incompréhensible",2],["Aucune",1]]},{l:"Moteur",o:[["Obéit",6],["Localise la douleur",5],["Évitement",4],["Décortication",3],["Décérébration",2],["Aucune",1]]}],r:s=>s<=8?"≤ 8 : coma, protection des voies aériennes":s<=12?"9-12 : modéré":"13-15 : léger"},
 {id:"qsofa",t:"qSOFA",d:"Sepsis",it:[{l:"FR ≥ 22/min",p:1},{l:"Altération de la conscience",p:1},{l:"PAS ≤ 100 mmHg",p:1}],r:s=>s>=2?"≥ 2 : risque de mortalité élevé, rechercher une dysfonction d'organe":"< 2 : n'exclut PAS le sepsis (outil pronostique, pas de dépistage seul)"},
 {id:"macocha",t:"MACOCHA",d:"Intubation difficile (réa/urgence)",it:[{l:"Mallampati III ou IV",p:5},{l:"Apnée obstructive du sommeil",p:2},{l:"Mobilité cervicale réduite",p:1},{l:"Ouverture de bouche < 3 cm",p:1},{l:"Coma",p:1},{l:"Hypoxémie sévère (SpO2 < 80 %)",p:1},{l:"Opérateur non anesthésiste-réanimateur",p:1}],r:s=>s>=3?"≥ 3 : intubation difficile prévisible → senior, vidéolaryngoscope, plan B prêt":"< 3 : risque faible (préparer quand même le plan B)"},
 {id:"curb",t:"CURB-65",d:"Pneumopathie",it:[{l:"Confusion",p:1},{l:"Urée > 7 mmol/L",p:1},{l:"FR ≥ 30/min",p:1},{l:"PAS < 90 ou PAD ≤ 60",p:1},{l:"Âge ≥ 65 ans",p:1}],r:s=>s<=1?"0-1 : ambulatoire possible":s==2?"2 : hospitalisation":"≥ 3 : sévère, discuter USI"},
@@ -245,17 +263,21 @@ const D=[
 ["Glucagon","Anaphylaxie","Sous bêtabloquant, réfractaire",null,"",null,"1-2 mg IV lente / 5 min, relais PSE avec la réa"],
 ["Amiodarone","Cardio","FA / TV stable",null,"",null,"300 mg IV sur 20-60 min puis 900 mg/24 h"],
 ["Atropine","Cardio","Bradycardie",null,"",null,"0,5 mg IV, répéter (max 3 mg)"],
-["Kétamine","ISR","Induction",[1,2],"mg",null,null,"Choc : réduire la dose ; obèse : poids ajusté"],
-["Étomidate","ISR","Induction",0.3,"mg",null,null,"Obèse : poids ajusté"],
-["Propofol","ISR","Induction (réduire si choc)",[1,2.5],"mg",null,null,"Obèse : poids idéal"],
-["Rocuronium","ISR","Curarisation ISR",1.2,"mg",null,null,"Obèse : poids idéal"],
-["Succinylcholine","ISR","Curarisation ISR",1,"mg",null,null,"CI : hyperK, rhabdo, brûlé > 48 h ; obèse : poids réel"],
-["Sugammadex","ISR","Antagonisation immédiate",16,"mg",null,null,"Obèse : poids réel"],
-["Midazolam","ISR","Sédation d'entretien",[0.03,0.2],"mg/h",null,null,"Réduire si hypovolémie, âgé ; obèse : poids idéal",{f:1,cu:"mg",def:[50,50]}],
+["Kétamine","ISR","Induction",[1,2],"mg",null,null,"Choc : réduire la dose. Obèse : hypnotiques et rocuronium selon le protocole local (poids idéal ou poids maigre) ; calcul affiché au poids réel"],
+["Étomidate","ISR","Induction",0.3,"mg",null,null,"70 kg : 21 mg (en pratique 1 ampoule de 20 mg/10 mL). Obèse : hypnotiques et rocuronium selon le protocole local (poids idéal ou poids maigre) ; calcul affiché au poids réel"],
+["Propofol","ISR","Induction (réduire si choc)",[1,2.5],"mg",null,null,"Obèse : hypnotiques et rocuronium selon le protocole local (poids idéal ou poids maigre) ; calcul affiché au poids réel"],
+["Rocuronium","ISR","Curarisation ISR",1.2,"mg",null,null,"Obèse : hypnotiques et rocuronium selon le protocole local (poids idéal ou poids maigre) ; calcul affiché au poids réel"],
+["Succinylcholine","ISR","Curarisation ISR",1,"mg",null,null,"CI : hyperK, rhabdo, brûlé > 48 h. Obèse : succinylcholine et sugammadex au poids réel"],
+["Sugammadex","ISR","Antagonisation immédiate",16,"mg",null,null,"Obèse : succinylcholine et sugammadex au poids réel"],
+["Midazolam","ISR","Sédation d'entretien",[0.03,0.2],"mg/h",null,null,"Réduire si hypovolémie, âgé. Obèse : selon le protocole local (poids idéal ou poids maigre)",{f:1,cu:"mg",def:[50,50]}],
 ["Sufentanil","ISR","Analgésie d'entretien (ventilé)",[0.2,2],"µg/h",null,null,"Titrer selon la sédation",{f:1,cu:"µg",def:[250,50]}],
+["Propofol","ISR","Sédation d'entretien (PSE)",[1,4],"mg/h",null,null,"Max 4 mg/kg/h (RCP) ; 1 % pur (10 mg/mL)",{f:1,cu:"mg",def:[500,50]}],
+["Rémifentanil","ISR","Analgésie du ventilé (réa, PSE)",[0.1,0.15],"µg/min",null,null,"Paliers de 0,025 µg/kg/min ; pas de bolus",{f:0.06,cu:"mg",def:[2,40]}],
 ["Kétamine","Analgésie","Analgésie IV",[0.15,0.3],"mg"],
+["Kétamine","Analgésie","PSE analgésie",[0.125,0.25],"mg/h",null,null,"RCP Kétamine Renaudin",{f:1,cu:"mg",def:[500,50]}],
 ["Morphine","Analgésie","Titration IV",0.05,"mg",null,null,"Bolus initial puis 2-3 mg / 5 min"],
-["Paracétamol","Analgésie","IV ou PO, toutes les 6 h","para","mg",1000,null,"≥ 50 kg : 1 g ; < 50 kg : 15 mg/kg ; max 4 g/j (3 g si insuffisance hépatique, alcool, dénutrition)"],
+["Paracétamol","Analgésie","IV, toutes les 6 h","paraiv","mg",1000,null,"IV : ≤ 10 kg 7,5 mg/kg (max 30 mg/kg/j) ; 10-50 kg 15 mg/kg (max 60 mg/kg/j) ; ≥ 50 kg 1 g (max 4 g/j, 3 g si insuffisance hépatique, alcool, dénutrition). Prescrire en mg ET en mL (ANSM 2026)"],
+["Paracétamol","Analgésie","PO, toutes les 6 h","parapo","mg",1000,null,"PO : 15 mg/kg (max 60 mg/kg/j) ; ≥ 50 kg 1 g (max 4 g/j, 3 g si insuffisance hépatique, alcool, dénutrition)"],
 ["Kétoprofène","Analgésie","IV",null,"",null,"100 mg IV lente"],
 ["Néfopam","Analgésie","IV",null,"",null,"20 mg IV lente / 4-6 h"],
 ["Midazolam","Sédation","Sédation titrée",[0.03,0.05],"mg"],
@@ -263,6 +285,7 @@ const D=[
 ["Remplissage","Choc","Sepsis, 3 h",30,"mL"],
 ["Remplissage","Anaphylaxie","Cristalloïdes",20,"mL"],
 ["Hydrocortisone","Choc","Choc septique, vasopresseur > 4 h",null,"",null,"200 mg/j (50 mg/6 h ou continu)"],
+["Dobutamine","Choc","Inotrope (bas débit)",[2.5,10],"µg/min",null,null,"Plage RCP 2,5-10 µg/kg/min ; titrer sur perfusion, lactate, écho",{f:0.06,cu:"mg",def:[250,50]}],
 ["Amikacine","Infectio","Choc septique, 1 injection/j",[25,30],"mg",null,null,"En 30 min ; arrêt en général à 48-72 h"],
 ["Acide tranexamique","Hémorragie","Trauma < 3 h",null,"",null,"1 g en 10 min puis 1 g sur 8 h"],
 ["Fibrinogène","Hémorragie","Si ≤ 1,5 g/L",null,"",null,"3 g IV au départ (adulte de 70 kg), puis selon le dosage"],
@@ -291,11 +314,11 @@ const D=[
 ["Valproate","Neuro","EME 2e ligne",40,"mg",3000],
 ["Fosphénytoïne","Neuro","EME 2e ligne",20,"mg EP",1500,null,"Max 150 mg EP/min, scope"],
 ["Phénobarbital","Neuro","EME 2e ligne",15,"mg"],
-["Ténectéplase","Neuro","AVC",0.25,"mg",25],
+["Ténectéplase","Neuro","AVC","tnkavc","mg",25,null,"METALYSE 5 000 U (flacon AVC, 5 mg/mL), bolus 5-10 s ; tranches de poids RCP 4.2"],
 ["Ténectéplase","Cardio","SCA ST+ (selon poids)","tnk","mg"],
 ["Altéplase","Cardio","EP grave",null,"",null,"100 mg IV sur 2 h (ACR : 0,6 mg/kg en 15 min, max 50 mg)"],
 ["HNF","Cardio","Bolus EP/TVP",80,"UI",null,null,"Puis 18 UI/kg/h"],
-["HNF","Cardio","IVSE EP/TVP après le bolus",18,"UI/h",null,null,"Adapter au TCA ou à l'anti-Xa"],
+["HNF","Cardio","IVSE EP/TVP après le bolus",18,"UI/h",null,null,"Adapter au TCA ou à l'anti-Xa",{f:1,cu:"UI",def:[25000,50]}],
 ["Altéplase","Cardio","EP en arrêt cardiaque",0.6,"mg",50,null,"En 15 min"],
 ["HNF","Cardio","Bolus SCA (angioplastie)",[70,100],"UI"],
 ["Énoxaparine","Cardio","Curatif SC",100,"UI",null,null,"× 2/j (= 1 mg/kg)"],
@@ -318,9 +341,32 @@ const D=[
 ["G30 %","Métab","Hypoglycémie",null,"",null,"30-50 mL IVD"],
 ["Glucagon","Métab","Hypoglycémie sans VVP",null,"",null,"1 mg IM/SC (peu adapté sous sulfamide)"],
 ["NaCl 3 %","Métab","Hyponatrémie sévère",2,"mL",150,null,"En 20 min, répéter jusqu'à +5 mmol/L"],
-["Ondansétron","Divers","Antiémétique",null,"",null,"4-8 mg IV"]
+["Ondansétron","Divers","Antiémétique",null,"",null,"4-8 mg IV"],
+["Vitamine K","Hémorragie","Hémorragie grave sous AVK",null,"",null,"10 mg IV lente (ou PO), toujours avec le CCP","HAS 2008 ; fiche Hémorragie sous anticoagulant"],
+["CCP (PPSB)","Hémorragie","AVK, INR non disponible",25,"UI",null,null,"= 1 mL/kg (25 UI/mL) + vitamine K 10 mg ; sinon dose RCP selon l'INR (HAS 2008)"],
+["CCP (PPSB)","Hémorragie","Anti-Xa, ou HIC / choc",50,"UI",null,null,"Anti-Xa : 25-50 UI/kg ; 50 UI/kg si HIC ou choc (GIHP)"],
+["Idarucizumab","Hémorragie","Dabigatran : hémorragie grave, geste urgent",null,"",null,"5 g IV (2 flacons de 2,5 g, au plus à 15 min d'intervalle)","Praxbind ; GIHP"],
+["Protamine","Hémorragie","HNF : hémorragie grave",null,"",null,"1 mg pour 100 UI d'HNF reçues (selon le délai), IV lente sur 10 min","HBPM : neutralisation partielle, après anti-Xa ; fiche Hémorragie sous anticoagulant"],
+["Nicardipine","Cardio","Urgence hypertensive (PSE)",null,"",null,"VVP : DILUER 10 mg + 40 mL = 50 mL à 0,2 mg/mL → 1 mg/h = 5 mL/h ; départ 3-5 mg/h (15-25 mL/h) ; max 15 mg/h = 75 mL/h","Perfusion continue ; pure (1 mg/mL) seulement sur VVC (RCP Nicardipine Aguettant)"],
+["Urapidil","Cardio","Urgence hypertensive",null,"",null,"25 mg IV en 20 s, à renouveler à 5 min, puis 50 mg si besoin ; ou PSE 120 mg/h (24 mL/h pur à 5 mg/mL) jusqu'à réponse, entretien 9-60 mg/h","RCP Eupressyl"],
+["Adénosine","Cardio","Tachycardie jonctionnelle (QRS fins réguliers)",null,"",null,"3 mg IV bolus très rapide + flush NaCl ; échec à 1-2 min : 6 mg, puis 12 mg","RCP français ; ECG qui défile ; CI : asthme, BAV 2-3, QT long"],
+["Hydroxocobalamine","Tox","Intoxication aux cyanures (fumées)",null,"",null,"5 g IV en 15 min (Cyanokit, 200 mL NaCl 0,9 %) ; 2e dose possible, max 10 g","RCP Cyanokit (EMA)"],
+/* Doses ENFANT (< 40 kg) : pd_acr / pd_poids_doses, ERC 2025 PLS, SFP ; affichées seulement si poids < 40 kg */
+["Adrénaline","Enfant","ACR enfant",0.01,"mg",1,null,"= 0,1 mL/kg de la seringue 1 mg/10 mL ; toutes les 3-5 min (ERC 2025)",null,"ped"],
+["Choc électrique","Enfant","ACR enfant choquable",4,"J",null,null,"Max 120 à 200 J ; FV réfractaire : jusqu'à 8 J/kg (max 360 J)",null,"ped"],
+["Amiodarone","Enfant","ACR enfant choquable",5,"mg",300,null,"Après le 3e choc ; après le 5e : 5 mg/kg, max 150 mg",null,"ped"],
+["Remplissage","Enfant","Bolus enfant",10,"mL",null,null,"Cristalloïde isotonique, réévaluer après chaque bolus ; choc cardiogénique : 5 mL/kg",null,"ped"],
+["Glucose 10 %","Enfant","Hypoglycémie enfant",2,"mL",null,null,"= 0,2 g/kg IV, contrôle à 5-10 min",null,"ped"],
+["Midazolam","Enfant","EME enfant (IV)",[0.15,0.2],"mg",null,null,"Bolus ; sans dépasser la dose adulte",null,"ped"],
+["Lévétiracétam","Enfant","EME enfant 2e ligne",[40,60],"mg",4500,null,"IV en 5 min",null,"ped"],
+["Ceftriaxone","Enfant","Purpura fulminans enfant",50,"mg",1000,null,"IV, sinon IM",null,"ped"],
+["Kétamine","Enfant","Induction enfant",2,"mg",null,null,"IV lente (60 s) ; choc : réduire à 1 mg/kg ; jamais plus que la dose adulte",null,"ped"],
+["NaCl 3 %","Enfant","Hyponatrémie sévère enfant",3,"mL",150,null,"En 20 min, répétable 2 fois la 1re heure",null,"ped"],
+["Dexaméthasone","Enfant","Laryngite",0.15,"mg",null,null,"PO, IV ou IM, dose unique",null,"ped"],
+["Hydroxocobalamine","Enfant","Cyanures enfant",70,"mg",5000,null,"IV en 15 min",null,"ped"]
 ];
-const tnk=w=>w<60?30:w<70?35:w<80?40:w<90?45:50;
+const tnk=w=>w<60?30:w<70?35:w<80?40:w<90?45:50;            /* METALYSE 10 000 U, SCA */
+const tnkAvc=w=>w<60?15:w<70?17.5:w<80?20:w<90?22.5:25;      /* METALYSE 5 000 U, AVC, RCP 4.2 */
 
 const QZ=[
 ["Cœur","Dans le modèle à 17 segments, une akinésie des segments 3, 4, 9 et 10 évoque une atteinte de :",["La coronaire droite","L'IVA","La circonflexe","Le tronc commun"],0,"Inféroseptal et inférieur basal/médian = territoire de la coronaire droite (le plus souvent)."],
@@ -344,7 +390,7 @@ const QZ=[
 ["FAST","Volume minimal détectable en FAST (ordre de grandeur) :",["~ 200-250 mL","~ 20 mL","~ 1 L","~ 50 mL"],0,"D'où une FAST négative qui n'exclut rien : la répéter."],
 ["FAST","Trauma instable, FAST positive en Morison :",["Bloc / hémostase en urgence","Scanner corps entier d'abord","Surveillance et FAST à 1 h","Ponction exploratrice"],0,"Instable + FAST positive = hémostase chirurgicale ou interventionnelle sans attendre le scanner."],
 ["FAST","Épanchement en PSGA : critère pour dire péricardique plutôt que pleural ?",["Il passe en avant de l'aorte descendante","Il passe en arrière de l'aorte descendante","Il est échogène","Il disparaît en expiration"],0,"Péricardique : en avant de l'aorte thoracique descendante ; pleural : en arrière."],
-["Cœur","Dans la tamponnade, le signe le plus spécifique :",["Collapsus protodiastolique du VD","Collapsus télésystolique de l'OD","FEVG hyperkinétique","Lignes B bilatérales"],0,"Le collapsus OD est plus précoce/sensible, le collapsus diastolique du VD plus spécifique."],
+["Cœur","Dans la tamponnade, le signe le plus spécifique :",["Collapsus protodiastolique du VD","Collapsus télédiastolique de l'OD","FEVG hyperkinétique","Lignes B bilatérales"],0,"Le collapsus OD est plus précoce/sensible, le collapsus diastolique du VD plus spécifique."],
 ["Cœur","Rapport VD/VG en apicale 4 cavités évoquant une dilatation VD sévère :",["> 1","> 0,3","< 0,6","= 0,5"],0,"VD/VG > 0,6 = dilatation, > 1 = dilatation sévère (cœur pulmonaire aigu)."],
 ["Cœur","Signe de McConnell :",["Akinésie de la paroi libre du VD avec apex préservé","Dilatation de l'OG avec bombement du septum interatrial","Septum paradoxal avec VG en forme de D en petit axe","Épanchement circonférentiel avec collapsus de l'OD"],0,"Évocateur d'EP aiguë (non spécifique)."],
 ["Cœur","Seuil de TAPSE pathologique :",["< 17 mm","< 30 mm","< 10 cm","> 25 mm"],0,"TAPSE < 17 mm = dysfonction VD systolique."],
@@ -364,6 +410,52 @@ const QZ=[
 ["Abdo","hCG positif, utérus vide, épanchement du Douglas abondant :",["GEU rompue jusqu'à preuve du contraire","Grossesse trop précoce, contrôle à 48 h","Kyste du corps jaune sans gravité","Fausse couche complète"],0,"Avis gynéco urgent ; voir aussi Morison si instabilité."],
 ["Neuro","Mesure de la gaine du nerf optique :",["À 3 mm en arrière du globe","Au contact de la rétine","À 10 mm du globe","Au niveau du chiasma"],0,"Seuil > 5-5,8 mm selon les études pour évoquer une HTIC."]
 ];
+/* 42 QCM EDN (relecture interne DES MU, 14/12/2026) : ajoutés EN FIN de banque */
+const QZE=[
+["EDN · ACR","ACR adulte, asystolie. Quand injecter la 1re dose d'adrénaline ?",["Dès que possible : 1 mg IV/IO, puis toutes les 3-5 min","Après le 3e cycle de 2 min","Uniquement après intubation","Jamais en asystolie : atropine 3 mg"],0,"Rythme non choquable : adrénaline 1 mg dès l'abord vasculaire ; choquable : après le 3e choc. (ERC 2025, item 331)"],
+["EDN · ACR","FV persistante après le 3e choc. Antiarythmique ?",["Amiodarone 300 mg IV","Amiodarone 150 mg IV","Lidocaïne 1,5 mg/kg en 1re intention","Sulfate de magnésium 2 g systématique"],0,"Amiodarone 300 mg après le 3e choc, 150 mg après le 5e ; lidocaïne si amiodarone indisponible. (ERC 2025)"],
+["EDN · ACR","ACR du nourrisson par un soignant : séquence initiale ?",["5 insufflations puis 15 compressions / 2 insufflations","30 compressions / 2 insufflations d'emblée","3 insufflations puis massage continu","Massage seul sans ventilation"],0,"L'ACR pédiatrique est le plus souvent hypoxique : 5 insufflations initiales, puis 15:2. (ERC 2025 PLS, item 331 rang A)"],
+["EDN · Anaphylaxie","Anaphylaxie, adulte 70 kg. Traitement de 1re intention ?",["Adrénaline 0,5 mg IM face antérolatérale de cuisse","Adrénaline 1 mg IV direct","Dexchlorphéniramine IV puis corticoïde","Méthylprednisolone 1 mg/kg IV"],0,"Adrénaline IM 0,01 mg/kg (max 0,5 mg), répétable à 5 min. L'IV directe en bolus de 1 mg = risque d'arythmie. (SFMU/SFA/GFRUP 2016, item 338)"],
+["EDN · Anaphylaxie","Œdème de la langue sans urticaire chez un patient sous IEC. Hypothèse et traitement ?",["Angio-œdème bradykinique : icatibant ou C1-inhibiteur, arrêt de l'IEC","Anaphylaxie : adrénaline IM seule suffit","Œdème histaminique : anti-H1 et retour à domicile","Cellulite cervicale : antibiothérapie"],0,"Bradykinique = pas d'urticaire, peu sensible à l'adrénaline ; IEC en cause fréquente. (CREAK/PNDS angio-œdème, item 338)"],
+["EDN · Choc","Choc septique : objectif de pression artérielle moyenne initial ?",["PAM ≥ 65 mmHg","PAM ≥ 85 mmHg","PAS ≥ 90 mmHg seule","PAM ≥ 55 mmHg"],0,"Cible PAM 65 mmHg, noradrénaline si non atteinte malgré le remplissage. (Surviving Sepsis Campaign 2021, item 158)"],
+["EDN · Choc","Choc septique : délai d'administration de l'antibiothérapie ?",["Dans l'heure, après hémocultures si elles ne retardent pas","Dans les 6 h","Après résultat de l'ECBU","Après le scanner"],0,"Choc septique = antibiotique dans l'heure. (SSC 2021)"],
+["EDN · SCA","STEMI à H2. Délai prévisible diagnostic → guide d'angioplastie de 150 min. Conduite ?",["Fibrinolyse dans les 10 min puis transfert en centre de cardiologie interventionnelle","Attendre l'angioplastie primaire","Anticoagulation seule et coronarographie à 24 h","Troponine H0/H1 avant décision"],0,"Angioplastie primaire si délai < 120 min, sinon fibrinolyse (< 12 h) puis coronarographie 2-24 h. (ESC 2023, item 339)"],
+["EDN · SCA","STEMI inférieur, PA 90/60, sus-décalage en V4R. À éviter ?",["Dérivés nitrés","Remplissage prudent","Aspirine","Angioplastie primaire"],0,"Infarctus du VD : précharge-dépendant ; nitrés et diurétiques contre-indiqués. (ESC 2023)"],
+["EDN · EP","Femme de 72 ans, probabilité clinique non forte d'EP. Seuil de D-dimères ?",["720 µg/L (âge × 10)","500 µg/L quel que soit l'âge","1 000 µg/L","Pas de D-dimères après 65 ans"],0,"Après 50 ans : seuil = âge × 10 µg/L. (ESC 2019, item 226)"],
+["EDN · EP","EP avec PAS 78 mmHg persistante, pas de contre-indication. Traitement ?",["Thrombolyse IV + HNF","Apixaban et surveillance","HBPM seule","Filtre cave d'emblée"],0,"EP à haut risque (choc) = reperfusion : thrombolyse systémique. (ESC 2019)"],
+["EDN · Cardio","Dissection aortique de type A confirmée. Conduite ?",["Chirurgie cardiaque en urgence, contrôle FC puis PA, aucun antithrombotique","Aspirine + HNF puis coronarographie","Thrombolyse","Traitement médical seul et angioscanner à 7 j"],0,"Type A = chirurgie ; bêtabloquant IV (FC < 60) puis PAS 100-120. (ESC 2024)"],
+["EDN · AVC","AVC ischémique à H2, éligible à la thrombolyse. PA maximale avant le bolus ?",["185/110 mmHg","220/120 mmHg","160/90 mmHg","140/90 mmHg"],0,"< 185/110 avant, < 180/105 pendant 24 h. (ESO 2021, HAS ; item 340)"],
+["EDN · AVC","Céphalée en coup de tonnerre il y a 10 h, scanner cérébral normal. Examen suivant ?",["Ponction lombaire (xanthochromie, hématies)","Retour à domicile avec antalgiques","EEG","IRM à 1 mois"],0,"Scanner normal n'élimine pas une HSA au-delà de 6 h : PL. (SFNV, Collège neuro, item 341)"],
+["EDN · Neuro","Crise tonico-clonique qui dure depuis 6 min, VVP en place. Traitement ?",["Clonazépam 1 mg IV","Lévétiracétam 60 mg/kg en 1re intention","Diazépam intrarectal","Attendre 30 min avant tout traitement"],0,"EME = crise ≥ 5 min : benzodiazépine (clonazépam IV ou midazolam 10 mg IM sans voie). (RFE SRLF-SFMU 2018, item 105)"],
+["EDN · Neuro","EME persistant 10 min après 2 doses de benzodiazépine. 2e ligne ?",["Lévétiracétam 60 mg/kg (max 4,5 g) ou valproate 40 mg/kg ou fosphénytoïne 20 mg EP/kg","Troisième dose de clonazépam","Propofol d'emblée sans intubation","Phénobarbital per os"],0,"Antiépileptique de 2e ligne IV ; intubation si persistance à 30 min. (RFE SRLF-SFMU 2018)"],
+["EDN · Infectio","Méningite suspectée, LCS trouble. Corticothérapie ?",["Dexaméthasone 10 mg IV juste avant ou avec la 1re dose d'antibiotique","Après 48 h d'antibiotique","Jamais chez l'adulte","Seulement si Listeria"],0,"Puis 10 mg/6 h pendant 4 jours si pneumocoque/méningocoque ou LCS trouble. (SPILF 2018, item 151)"],
+["EDN · Infectio","Fièvre + purpura dont un élément nécrotique > 3 mm, adulte, au domicile. Première action ?",["Ceftriaxone 1 g IV ou IM immédiatement","Hémocultures puis attendre l'hôpital","PL au domicile","Amoxicilline per os"],0,"Purpura fulminans : C3G immédiate sans attendre les prélèvements (enfant 50 mg/kg, max 1 g). (DGS/HCSP, item 151)"],
+["EDN · Métab","K+ 7,1 mmol/L, QRS élargis. Premier traitement ?",["Gluconate de calcium 10 % 10 mL IV lente","Kayexalate per os","Furosémide 40 mg","Bicarbonate systématique"],0,"Le calcium stabilise la membrane (n'abaisse pas la kaliémie) ; puis insuline-glucose, salbutamol, épuration. (Collège néphro, item 267)"],
+["EDN · Métab","Na 112 mmol/L, convulsions. Traitement ?",["NaCl 3 % 150 mL IV en 20 min, à répéter selon la natrémie","Restriction hydrique seule","NaCl 0,9 % 2 L en 1 h","Tolvaptan"],0,"Viser +5 mmol/L rapidement, ne pas dépasser +10 mmol/L sur 24 h (+8 si risque de démyélinisation). (ESE-ESICM-ERBP 2014)"],
+["EDN · Métab","Acidocétose, K 3,1 mmol/L. Conduite ?",["Potassium d'abord, insuline retardée jusqu'à K > 3,5","Insuline 0,1 UI/kg/h immédiate","Bicarbonate 8,4 %","Insuline en bolus de 10 UI"],0,"L'insuline fait entrer le K dans les cellules : risque d'hypokaliémie mortelle. (Consensus international ACD 2024)"],
+["EDN · Tox","Paracétamol, ingestion unique à heure connue. Dosage interprétable ?",["À partir de H4, sur le nomogramme (ligne 150 mg/L à H4)","Dès H1","Seulement à H24","Pas de nomogramme : ALAT seules"],0,"Avant H4 le dosage est ininterprétable ; NAC si au-dessus de la ligne ou sans attendre si heure inconnue. (Collège urgences, item 337)"],
+["EDN · Tox","Intoxication au CO, femme enceinte, sans perte de connaissance. Traitement ?",["Oxygénothérapie hyperbare","O2 au masque 2 h puis sortie","Aucun traitement si HbCO < 10 %","Bleu de méthylène"],0,"Grossesse = indication d'OHB, comme coma, PC initiale, signes neurologiques. (Conférence européenne de médecine hyperbare 2016)"],
+["EDN · Tox","Coma, QRS 140 ms, convulsions après ingestion d'amitriptyline. Traitement ?",["Bicarbonate de sodium molaire 8,4 %","Flumazénil","Amiodarone","Naloxone 0,4 mg"],0,"Effet stabilisant de membrane : bicarbonate molaire. Flumazénil contre-indiqué (convulsions). (Collège urgences, item 337)"],
+["EDN · Trauma","Traumatisé sans TC grave, choc hémorragique. Objectif tensionnel avant hémostase ?",["PAS 80-90 mmHg","PAS ≥ 120 mmHg","PAM ≥ 80 mmHg","PAS 60 mmHg"],0,"Hypotension permissive ; PAM ≥ 80 si TC grave. (Recommandations européennes trauma 2023, SFAR ; item 334)"],
+["EDN · Trauma","Acide tranexamique chez le traumatisé hémorragique ?",["1 g IV en 10 min dans les 3 h, puis 1 g sur 8 h","2 g IV à H6","Seulement si fibrinogène < 1 g/L","Contre-indiqué en préhospitalier"],0,"Bénéfice si < 3 h (CRASH-2), délétère après. (ESA/European guideline 2023)"],
+["EDN · Trauma","TC grave intubé. Objectifs pour prévenir les ACSOS ?",["PAS > 110 mmHg, SpO2 > 90 %, normocapnie","PAS 80 mmHg, hyperventilation","Hypocapnie profonde systématique","Hyperthermie modérée"],0,"(RFE SFAR 2018 TC grave, item 334)"],
+["EDN · Trauma","Dyspnée, hypotension, abolition du murmure et emphysème après AVP. Geste immédiat ?",["Décompression à l'aiguille (2e EIC médioclaviculaire ou 4e-5e EIC axillaire) puis drain","Radio de thorax avant tout","Intubation d'abord","Ponction péricardique"],0,"PNO compressif = diagnostic clinique, décompression sans attendre l'imagerie. (ATLS 10e éd., item 360)"],
+["EDN · Digestif","Hémorragie digestive haute, patient sans cardiopathie. Seuil transfusionnel ?",["Hb < 7 g/dL (cible 7-9)","Hb < 10 g/dL","Hb < 12 g/dL","Transfusion systématique de 2 CGR"],0,"Stratégie restrictive ; 8 g/dL si maladie cardiovasculaire. (ESGE 2021, item 355)"],
+["EDN · Gynéco","Pré-éclampsie, PA 172/114. Indication ?",["Antihypertenseur IV (nicardipine ou labétalol), cible < 160/110 sans descendre < 140/90","Abstention : la PA protège le placenta","Diurétique","Normaliser la PA < 120/80"],0,"Traitement si ≥ 160/110 ; MgSO4 si signes neurologiques. (CNGOF-SFAR 2020, item 344)"],
+["EDN · Gynéco","Éclampsie. Traitement de la crise ?",["Sulfate de magnésium 4 g IV en 20 min puis 1 g/h","Clonazépam seul","Phénytoïne","Nicardipine seule"],0,"Surveillance : réflexes, FR, diurèse ; antidote gluconate de calcium. (SFAR 2018 ; CNGOF 2020)"],
+["EDN · Gynéco","HPP de 700 mL par atonie, après délivrance complète. Premier utérotonique ?",["Ocytocine 5-10 UI IV lente","Sulprostone d'emblée","Méthylergométrine IV","Misoprostol IV"],0,"Sulprostone si échec à 30 min. (CNGOF 2014, item 34)"],
+["EDN · Gynéco","βhCG positive, utérus vide, choc, épanchement dans Morison. Conduite ?",["Chirurgie en urgence (GEU rompue) avec réanimation","Méthotrexate IM","Contrôle βhCG à 48 h","IRM pelvienne"],0,"Méthotrexate = patiente stable uniquement. (CNGOF, item 25)"],
+["EDN · Pédia","Bronchiolite modérée, 4 mois. Traitement à ne PAS prescrire ?",["Salbutamol inhalé","Désobstruction nasale","Fractionnement des repas","O2 si SpO2 < 92 %"],0,"Bronchodilatateurs, corticoïdes, kiné de routine non recommandés. (HAS 2019, item 359)"],
+["EDN · Pédia","Laryngite aiguë, enfant de 2 ans, stridor au repos. Traitement ?",["Dexaméthasone 0,15 mg/kg per os + adrénaline nébulisée","Antibiotique","Salbutamol nébulisé","Examen de la gorge à l'abaisse-langue d'abord"],0,"Corticoïde dès le 1er contact ; adrénaline nébulisée si forme modérée à sévère. (SFP Pas à Pas)"],
+["EDN · Pédia","Convulsion fébrile simple à 18 mois, enfant réveillé, otite. Examens ?",["Aucun examen pour la crise ; traiter la cause de la fièvre","EEG systématique","Scanner cérébral","PL systématique"],0,"(SFP, item 346)"],
+["EDN · Pédia","Nourrisson de 20 jours, fièvre 38,5 °C, bon état général. Conduite ?",["Hospitalisation, bilan complet avec ECBU et PL, antibiotique IV","Paracétamol et contrôle à 48 h","Bandelette urinaire seule","Amoxicilline per os"],0,"< 1 mois : bilan complet et hospitalisation systématiques. (GPIP/SFP, item 147)"],
+["EDN · Infectio","Piqûre profonde par aiguille creuse, source VIH+ virémique. Délai du TPE ?",["Idéalement < 4 h, au plus tard 48 h","Dans les 7 jours","Uniquement après résultat de la sérologie source","Pas de TPE si soignant vacciné VHB"],0,"Durée 30 jours (HAS 2024 ; 28 j dans les éditions antérieures). (item 366)"],
+["EDN · Psy","Patient délirant suicidaire, refuse les soins, aucun tiers joignable, pas de trouble à l'ordre public. Mesure ?",["SPPI (péril imminent) : 1 certificat d'un médecin extérieur à l'établissement","SPDRE","SPDT avec 2 certificats","Sortie contre avis médical"],0,"(Code de la santé publique L3212-1, item 353)"],
+["EDN · Pneumo","Exacerbation de BPCO, pH 7,29, PaCO2 62 mmHg malgré le traitement. Conduite ?",["VNI","O2 15 L/min au masque","Intubation d'emblée","Kinésithérapie seule"],0,"VNI si acidose respiratoire (pH < 7,35, PaCO2 > 45). O2 titré 88-92 %. (ERS/ATS 2017, item 209)"],
+["EDN · Uro","Adolescent, douleur testiculaire brutale depuis 2 h, testicule ascensionné. Conduite ?",["Exploration chirurgicale en urgence sans attendre l'écho","Écho-Doppler programmée","Antibiotique pour orchi-épididymite","Antalgiques et réévaluation à 24 h"],0,"Un Doppler normal n'élimine pas la torsion ; sauvetage ~100 % avant 6 h. (AFU, Collège urologie)"],
+["EDN · Uro","Colique néphrétique fébrile avec dilatation des cavités. Conduite ?",["Drainage urologique en urgence (sonde JJ ou néphrostomie) + antibiotique","AINS et sortie","Lithotritie en urgence","Antibiotique seul 14 j"],0,"Pyélonéphrite obstructive = urgence de drainage. (AFU/CIAFU, item 264)"]
+];
+QZ.push(...QZE);
 
 /* ---------- AJOUTS : ORDONNANCES, IDE, PHYSIO, PHARMA ---------- */
 const RC="Reconsulter en urgence si : ";
@@ -542,44 +634,62 @@ const PHA=[
 PHA.forEach(([n,cl,t,p,ei,ci,an],i)=>F.push({id:"m_"+i,k:"pharma",c:cl.split(" ")[0],t:n,cl,b:[["Classe",cl],["Demi-vie / cinétique",t],["Posologie urgence",p],["Effets indésirables",ei],...(ci?[["CI / précautions",ci]]:[]),...(an?[["Antidote",an]]:[])]}));
 
 if(typeof SPE!="undefined"){const rep=new Set(SPE_REP);for(let i=F.length-1;i>=0;i--)if(rep.has(F[i].id))F.splice(i,1);SPE.forEach(f=>F.push(f))}
-if(typeof PATCH!="undefined"){const gi=id=>F.findIndex(f=>f.id==id);PATCH.forEach(p=>{try{
+const PERR=[];
+if(typeof PATCH!="undefined"){const gi=id=>F.findIndex(f=>f.id==id);PATCH.forEach((p,n)=>{try{
  if(p.op=="fiche"){const i=gi(p.f.id);i<0?F.push(p.f):F[i]=p.f;return}
- const f=F[gi(p.id)];if(!f)return;let b=f.b.find(x=>x[0]==p.bloc);
+ const f=F[gi(p.id)];if(!f){PERR.push([n,"id",p.id]);return}let b=f.b.find(x=>x[0]==p.bloc);
  if(p.op=="blk"){if(b){b[1]=p.items.join("|");return}const a=f.b.findIndex(x=>x[0]==p.after);f.b.splice(a<0?Math.max(1,f.b.length-1):a+1,0,[p.bloc,p.items.join("|")]);return}
- if(!b){if(p.op=="add")f.b.splice(Math.max(0,f.b.length-1),0,b=[p.bloc,""]);else return}
+ if(!b){if(p.op=="add")f.b.splice(Math.max(0,f.b.length-1),0,b=[p.bloc,""]);else{PERR.push([n,"bloc",p.id,p.bloc]);return}}
  const it=b[1]?b[1].split("|"):[],k=p.old!=null?it.indexOf(p.old):-1;
- if(p.op=="add")it.push(p.new);else if(k>=0){p.op=="del"?it.splice(k,1):it[k]=p.new}
- b[1]=it.join("|")}catch(e){}})}window.__T={F,openSheet:k=>openSheet(k)};
+ if(p.op=="add")it.push(p.new);else if(k>=0){p.op=="del"?it.splice(k,1):it[k]=p.new}else PERR.push([n,"old",p.id,p.bloc]);
+ b[1]=it.join("|")}catch(e){PERR.push([n,"err",String(e)])}})}
+if(PERR.length)console.warn("PATCH non appliqués",PERR);
+/* Items EDN (relecture interne, table fiche → items R2C 2021) */
+const EDN={acr:[331],pd_acr:[331],re_choc_approche:[332],sepsis:[158,332],tr_avp:[334],choch:[334,332],tcg:[334],tc:[334],tr_brulure_grave:[334],pd_traumatisme_oeil:[335],nm_coma:[336],intox:[337],paracet:[337],nm_tox_co:[337,367],ana:[338],pd_angioedeme:[338],scast:[339],scanst:[339],avc:[340],nm_ait:[340],hsa:[341],cardio_syncope:[342],neuropsy_crise1:[342,105],nm_confusion:[343],ch_preeclampsie:[344],ch_eclampsie:[344],pd_malaise_nourrisson:[345],pd_convulsion:[346],ch_retention:[347],gastronephro_ira:[348],abces:[349],ih_dermohypo_necro:[349],ih_erysipele:[350],agit:[351],neuropsy_panique:[352],nm_suicidaire:[353],ch_occlusion:[354],hdh:[355],ch_hd_basse:[355],ch_appendicite:[356],ch_peritonite:[357],ch_pancreatite:[358],pd_detresse_resp:[359],pno:[360],entorse:[361],ch_g_platre:[365],ih_aes:[366],nm_coup_chaleur:[367],nm_hypothermie:[367],menin:[151],ih_endocardite:[152],pneumo:[154],pna:[161],ih_palu:[170],ep:[226],tvp:[226],dissec:[230],fa:[232],oap:[234],cardio_pericardite:[235],cardio_brady:[236],cardio_tachy:[237],hypog:[240],acido:[247],nm_isa:[245],hyperk:[267],hypona:[267],ih_transfusion:[329],ch_geu:[25],ch_hpp:[34],pd_maltraitance:[57],nm_sevrage_alcool:[76],nm_gbs:[97],nm_myasthenie:[98],nm_cephalee_grave:[100],neuropsy_pfp:[101],nm_vertige:[103],eme:[105],aag:[188],bpco:[209],pneumo_hemoptysie:[205],ml_certificats:[11,13],ml_agression_sexuelle:[12]};
+{const m=new Map(F.map(f=>[f.id,f]));for(const[id,it]of Object.entries(EDN)){const f=m.get(id);if(f&&!f.edn)f.edn=it}}
+const APP_V="v11 · 14/12/2026";
+window.__T={F,openSheet:k=>openSheet(k),PERR,APP_V};
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]=b[1].split("|").filter(x=>!/^(Règle : toute réanimation|Toute réanimation qui débute)/.test(x)).join("|")}));
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]="Règle : toute réanimation qui débute = appel immédiat du senior ou de la réa (amines, IOT, VNI, remplissage massif, ACR, transfusion)|"+b[1]}));
 /* ---------- ÉTAT ---------- */
 const $=s=>document.querySelector(s),V=$("#view");
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("udp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
-let tab="home",sub=store.get("sub",{}),fav=store.get("fav",[]),W=+store.get("w",70)||70,Wok=true;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("udp_"+k));if(v==null)return d;if(d!=null&&(Array.isArray(d)!==Array.isArray(v)||typeof v!==typeof d))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
+let tab="home",sub=store.get("sub",{}),fav=store.get("fav",[]).filter(x=>typeof x=="string"),W=70,Wok=true,Wdef=true,Wold=null,Wraw="",Wtyping=false;
 /* Poids : virgule acceptée (iOS FR), bornes 3-250 kg ; hors bornes = calculs masqués */
-const parseW=v=>{const x=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."));return isFinite(x)?x:NaN};
+/* Saisie stricte : chiffres + une virgule/un point (« 7O » refusé) ; poids horodaté, retour au défaut 70 kg après 2 h sans activité */
+const W_DEF=70,W_TTL=2*3600e3;
+const parseW=v=>{const s=String(v??"").trim().replace(/\s+/g,"").replace(/kg$/i,"").replace(",",".");return /^\d{1,3}(\.\d{1,2})?$/.test(s)?+s:NaN};
+const parseNum=v=>{const s=String(v??"").trim().replace(/\s+/g,"").replace(",",".");return /^\d{1,6}(\.\d{1,3})?$/.test(s)?+s:NaN};
 const okW=x=>x>=3&&x<=250;
-if(!okW(W))W=70;
+{const w0=+store.get("w",0),t0=+store.get("wt",0);if(okW(w0)&&Date.now()-t0<W_TTL){W=w0;Wdef=false}else if(okW(w0)&&w0!=W_DEF)Wold={w:w0}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const fr=n=>(+n).toLocaleString("fr-FR",{maximumFractionDigits:3});
 $("#w").value=fr(W);
-function wMsg(){return !Wok?"Poids invalide : saisir 3 à 250 kg (virgule acceptée). Calculs masqués.":W<40?"Moins de 40 kg : doses ADULTE, non validées en pédiatrie.":""}
-function wUI(){const m=wMsg(),el=$("#wmsg");el.hidden=!m;el.textContent=m;el.classList.toggle("bad",!Wok);$("#wt").classList.toggle("bad",!Wok);document.querySelectorAll(".w2").forEach(x=>x.classList.toggle("bad",!Wok))}
-function setW(raw){const x=parseW(raw);Wok=okW(x);if(Wok){W=Math.round(x*10)/10;store.set("w",W)}wUI()}
-function wNote(){const m=wMsg();return (m?`<p class="dwarn"${!Wok?' style="color:var(--red)"':""}>${esc(m)}</p>`:"")+(Wok&&W>100?`<p class="dwarn">Plus de 100 kg : si obèse, certaines molécules se dosent au poids idéal ou ajusté (PA = PI + 0,4 × excès de poids) : voir la mention par molécule.</p>`:"")}
+const PED=()=>Wok&&W<40;
+function wMsg(){if(!Wok)return `Poids invalide « ${Wraw} » : chiffres seulement (ex. 72 ou 7,5), de 3 à 250 kg. Calculs masqués.`;
+ if(Wdef)return (Wold?`Poids précédent (${fr(Wold.w)} kg) effacé après 2 h sans activité. `:"")+"Poids PAR DÉFAUT 70 kg (adulte) : saisir le poids du patient.";
+ if(W<40)return `Poids retenu : ${fr(W)} kg (< 40 kg) : doses enfant au poids ; doses fixes adultes masquées.`;return ""}
+function wUI(){const m=wMsg()||(Wtyping?`Poids retenu : ${fr(W)} kg`:""),el=$("#wmsg");el.hidden=!m;el.textContent=m;el.classList.toggle("bad",!Wok);el.classList.toggle("okw",!!m&&!wMsg());$("#wt").classList.toggle("bad",!Wok);$("#wt").classList.toggle("def",Wok&&Wdef);document.querySelectorAll(".w2").forEach(x=>x.classList.toggle("bad",!Wok))}
+function setW(raw){Wraw=String(raw??"").slice(0,12);const x=parseW(raw);Wok=okW(x);Wtyping=true;if(Wok){W=Math.round(x*10)/10;Wdef=false;Wold=null;store.set("w",W);store.set("wt",Date.now())}wUI()}
+let wAct=0;function wTouch(){if(Wdef||!Wok)return;const n=Date.now();if(n-wAct>60e3){wAct=n;store.set("wt",n)}}
+function wExpire(){if(Wdef)return;if(Date.now()-(+store.get("wt",0))>W_TTL){Wold={w:W};W=W_DEF;Wdef=true;Wok=true;Wtyping=false;store.set("wt",0);$("#w").value=fr(W);refreshW()}}
+function wNote(){const m=wMsg();/* poids retenu toujours rappelé dans les blocs de doses */return (m?`<p class="dwarn"${!Wok?' style="color:var(--red)"':""}>${esc(m)}</p>`:"")+(Wok&&W>100?`<p class="dwarn">Plus de 100 kg : si obèse, certaines molécules se dosent au poids idéal ou ajusté (PA = PI + 0,4 × excès de poids) : voir la mention par molécule.</p>`:"")}
 
 /* ---------- RENDUS ---------- */
 const item=(id,tag,t,sb)=>`<button class="it" data-o="${id}"><span class="tg">${esc(tag)}</span><span class="tt">${esc(t)}${sb?`<span class="sb">${esc(sb)}</span>`:""}</span></button>`;
 const fiItem=f=>item("f:"+f.id,f.c,f.t);
 const scItem=s=>item("s:"+s.id,"Score",s.t,s.d);
-function seg(key,opts){const cur=sub[key]||opts[0];return `<div class="seg">${opts.map(o=>`<button data-seg="${key}" data-v="${o}" class="${o==cur?"on":""}">${o}</button>`).join("")}</div>`}
-const fmt=n=>n>=100?Math.round(n).toLocaleString("fr-FR"):(Math.round(n*100)/100).toLocaleString("fr-FR");
+function seg(key,opts){const cur=sub[key]||opts[0];return `<div class="seg">${opts.map(o=>`<button data-seg="${esc(key)}" data-v="${esc(o)}" class="${o==cur?"on":""}">${esc(o)}</button>`).join("")}</div>`}
+const fmt=n=>{n=+n;const a=Math.abs(n);if(!isFinite(n))return"—";if(a>=100)return Math.round(n).toLocaleString("fr-FR");if(a==0)return"0";const d=Math.min(5,Math.max(0,2-Math.floor(Math.log10(a))));return (+n.toFixed(d)).toLocaleString("fr-FR",{maximumFractionDigits:d})};
 const ukg=u=>{const m=u.match(/^(.*)\/(min|h)$/);return m?`${m[1]}/kg/${m[2]}`:u+"/kg"};
 const rng=(a,b,f=fmt)=>Math.abs(a-b)<1e-9?f(a):`${f(a)}–${f(b)}`;
 function doseVal(d){const[ ,,,k,u,mx,fx]=d;if(fx)return{v:fx,fixed:1};
  if(!Wok)return{v:"—",s:"poids invalide"};
- if(k=="para"){return W>=50?{v:"1 000 mg",s:"1 g par prise (poids ≥ 50 kg)"}:{v:fmt(Math.round(15*W))+" mg",s:"15 mg/kg par prise (poids < 50 kg)"}}
+  if(k=="para"||k=="paraiv"){if(W>=50)return{v:"1 000 mg",s:"1 g IV / 6 h (≥ 50 kg) = 100 mL à 10 mg/mL"};if(W<=10){const a=7.5*W;return{v:fmt(a)+" mg",s:`IV ≤ 10 kg : 7,5 mg/kg/prise, max 30 mg/kg/j (${fmt(30*W)} mg/j) = ${fmt(a/10)} mL à 10 mg/mL`,a,b:a}}
+   const a=15*W;return{v:fmt(a)+" mg",s:`IV 15 mg/kg/prise, max 60 mg/kg/j (${fmt(60*W)} mg/j) = ${fmt(a/10)} mL à 10 mg/mL`,a,b:a}}
+  if(k=="parapo"){if(W>=50)return{v:"1 000 mg",s:"1 g PO / 6 h (≥ 50 kg)"};const a=15*W;return{v:fmt(a)+" mg",s:`PO 15 mg/kg/prise, max 60 mg/kg/j (${fmt(60*W)} mg/j)`,a,b:a}}
+  if(k=="tnkavc"){const a=tnkAvc(W);return{v:fr(a)+" mg",s:`tranche de poids (RCP) · ${fr(a/5)} mL à 5 mg/mL`,a,b:a}}
  if(k=="tnk"){const a=tnk(W);return{v:a+" mg",s:`selon le poids · ≥ 75 ans : demi-dose ${fr(a/2)} mg`}}
  const lo=Array.isArray(k)?k[0]:k,hi=Array.isArray(k)?k[1]:k,cap=x=>mx&&x>mx?mx:x,a=cap(lo*W),b=cap(hi*W),hit=mx&&hi*W>mx;
  let sb=`${rng(lo,hi,fr)} ${ukg(u)}`+(mx?` · max ${fmt(mx)} ${u}${hit?" atteint":""}`:"");
@@ -587,12 +697,16 @@ function doseVal(d){const[ ,,,k,u,mx,fx]=d;if(fx)return{v:fx,fixed:1};
  return{v:`${rng(a,b)} ${u}`,s:sb,a,b}}
 const PSE=()=>store.get("pse",{});
 function pseCfg(d){const c=PSE()[d[0]]||{};return{q:c.q??d[8].def[0],v:c.v??d[8].def[1],s:c.s||"base"}}
-function pseCalc(d,c){const p=d[8],r=doseVal(d);if(!Wok)return"—";const q=parseW(c.q),v=parseW(c.v);if(!(q>0&&v>0))return"concentration invalide";
+function pseCalc(d,c){const p=d[8],r=doseVal(d);if(!Wok)return"—";const q=parseNum(c.q),v=parseNum(c.v);if(!(q>0&&v>0))return"concentration invalide";
  let cc=q/v;if(p.salt&&c.s=="tartrate")cc/=2;
  return `${fr(Math.round(cc*1000)/1000)} ${p.cu}/mL${p.salt?" en base":""} → ${rng(r.a*p.f/cc,r.b*p.f/cc)} mL/h`}
 function pseRow(d){if(!d[8])return"";if(d[8].nad)return nadRow(d);const p=d[8],c=pseCfg(d);
- return `<div class="pse" data-pse="${esc(d[0])}">PSE : seringue <input data-pq value="${esc(fr(parseW(c.q)||0))}" inputmode="decimal" aria-label="Quantité"> ${p.cu}${p.salt?` de <select data-ps aria-label="Sel"><option value="base"${c.s=="base"?" selected":""}>base</option><option value="tartrate"${c.s=="tartrate"?" selected":""}>tartrate</option></select>`:""} dans <input data-pv value="${esc(fr(parseW(c.v)||0))}" inputmode="decimal" aria-label="Volume"> mL<br><b data-pr>${esc(pseCalc(d,c))}</b> · adapter au protocole du service</div>`}
-function doseCard(d){const r=doseVal(d);return `<div class="dose"><span class="n">${esc(d[0])}</span><span class="v">${r.fixed?"":esc(r.v)}${r.s?`<small>${esc(r.s)}</small>`:""}</span><span class="i">${esc(d[2])}${r.fixed?" — "+esc(r.v):""}${d[7]?" · "+esc(d[7]):""}</span>${pseRow(d)}</div>`}
+ return `<div class="pse" data-pse="${esc(d[0])}">PSE : seringue <input data-pq value="${esc(fr(parseNum(c.q)||0))}" inputmode="decimal" aria-label="Quantité"> ${p.cu}${p.salt?` de <select data-ps aria-label="Sel"><option value="base"${c.s=="base"?" selected":""}>base</option><option value="tartrate"${c.s=="tartrate"?" selected":""}>tartrate</option></select>`:""} dans <input data-pv value="${esc(fr(parseNum(c.v)||0))}" inputmode="decimal" aria-label="Volume"> mL<br><b data-pr>${esc(pseCalc(d,c))}</b> · adapter au protocole du service</div>`}
+const isPed=d=>d[9]=="ped";
+const dVis=d=>!isPed(d)||PED();
+function doseCard(d){const r=doseVal(d),ped=isPed(d);
+ if(r.fixed&&!ped&&PED())return `<div class="dose fx nx"><span class="n">${esc(d[0])}</span><span class="v"></span><span class="fv">Dose adulte masquée : patient de ${esc(fr(W))} kg (&lt; 40 kg)</span><span class="i">${esc(d[2])} · utiliser les doses enfant au poids</span></div>`;
+ return `<div class="dose${r.fixed?" fx":""}${ped?" ped":""}"><span class="n">${esc(d[0])}${ped?" · enfant":""}</span><span class="v">${r.fixed?"":esc(r.v)}${!r.fixed&&r.s?`<small>${esc(r.s)}</small>`:""}</span>${r.fixed?`<span class="fv">${esc(r.v)}</span>`:""}<span class="i">${esc(d[2])}${d[7]?" · "+esc(d[7]):""}</span>${pseRow(d)}</div>`}
 function nadRow(d){const r=doseVal(d);if(!Wok)return"";const a=r.a*.06,b=r.b*.06;
  return `<div class="pse"><b>Seringue à 1 mg/mL</b> (« 1 dans 1 ») : 1 mL/h = 1 mg/h → départ <b>${rng(a,b)} mL/h</b><br><b>Seringue à 0,5 mg/mL</b> (« 1 dans 2 ») : 1 mL/h = 0,5 mg/h → départ <b>${rng(a*2,b*2)} mL/h</b><br>Choisir selon le pousse-seringue, écrire la concentration sur la seringue. Titrer toutes les 5-10 min sur la PAM. Ampoule libellée en base : 1 mg de base = 2 mg de tartrate.</div>`}
 /* Doses calculées affichées directement dans les fiches */
@@ -614,10 +728,16 @@ const FD={acr:[["Adrénaline","ACR"],["Choc électrique","ACR choquable"],["Amio
  oap:[["Isosorbide dinitrate","OAP, PAS > 110"],["Furosémide","OAP"]],
  choch:[["Acide tranexamique","Trauma < 3 h"],["Fibrinogène","Si ≤ 1,5 g/L"],["Noradrénaline","PSE, dose de départ"]],
  avc:[["Ténectéplase","AVC"]],acido:[["Insuline rapide","Acidocétose IVSE"]],hypona:[["NaCl 3 %","Hyponatrémie sévère"]],aag:[["Salbutamol","Nébulisation"],["Ipratropium","Nébulisation"],["MgSO4","AAG / torsades"],["Méthylprednisolone","IV"]]};
+/* < 40 kg : doses enfant ajoutées en tête des blocs Doses des fiches */
+const FDP={acr:[["Adrénaline","ACR enfant"],["Choc électrique","ACR enfant choquable"],["Amiodarone","ACR enfant choquable"]],eme:[["Midazolam","EME enfant (IV)"],["Lévétiracétam","EME enfant 2e ligne"]],ana:[["Remplissage","Bolus enfant"]],sepsis:[["Remplissage","Bolus enfant"]],hypog:[["Glucose 10 %","Hypoglycémie enfant"]],menin:[["Ceftriaxone","Purpura fulminans enfant"]],isr:[["Kétamine","Induction enfant"]],tcg:[["Kétamine","Induction enfant"]],hypona:[["NaCl 3 %","Hyponatrémie sévère enfant"]],nm_tox_cyanure:[["Hydroxocobalamine","Cyanures enfant"]]};
+FDP.pd_acr=FDP.acr.concat([["Remplissage","Bolus enfant"],["Glucose 10 %","Hypoglycémie enfant"]]);FDP.pd_poids_doses=D.filter(isPed).map(d=>[d[0],d[2]]);
+FD.ih_hemorragie_aco=[["Vitamine K","Hémorragie grave sous AVK"],["CCP (PPSB)","AVK, INR non disponible"],["CCP (PPSB)","Anti-Xa, ou HIC / choc"],["Idarucizumab","Dabigatran : hémorragie grave, geste urgent"],["Protamine","HNF : hémorragie grave"]];
+FD.nm_tox_cyanure=[["Hydroxocobalamine","Intoxication aux cyanures (fumées)"]];FD.cardio_tachy=[["Adénosine","Tachycardie jonctionnelle (QRS fins réguliers)"]];FD.cardio_hta=[["Urapidil","Urgence hypertensive"],["Nicardipine","Urgence hypertensive (PSE)"]];FD.re_choc_cardiogenique=[["Dobutamine","Inotrope (bas débit)"],["Noradrénaline","PSE, dose de départ"]];
+FD.re_amines=[["Noradrénaline","PSE, dose de départ"],["Dobutamine","Inotrope (bas débit)"],["Adrénaline IVSE","Choc réfractaire"]];
 const dfind=(n,i)=>D.find(d=>d[0]==n&&d[2]==i)||D.find(d=>d[0]==n&&d[2].startsWith(i+" ("));
-function fdList(id){return (FD[id]||[]).map(([n,i])=>dfind(n,i)).filter(Boolean)}
-function fdBlock(id){const l=fdList(id);if(!l.length)return"";const wd=l.some(d=>!d[6]);
- return `<div class="blk dz">${wd?`<h3>Doses pour <input class="w2${Wok?"":" bad"}" type="text" inputmode="decimal" autocomplete="off" value="${esc(Wok?fr(W):$("#w").value)}" aria-label="Poids en kg"> kg</h3>`:`<h3>Doses</h3>`}<div id="fdn">${wd?wNote():""}</div><div class="list" id="fdl">${l.map(doseCard).join("")}</div><button class="lnk" data-go="doses">Toutes les doses au poids ›</button></div>`}
+function fdList(id){return (PED()?(FDP[id]||[]):[]).concat(FD[id]||[]).map(([n,i])=>dfind(n,i)).filter(Boolean).filter((d,k,a)=>a.indexOf(d)==k)}
+function fdBlock(id){const l=fdList(id);if(!l.length)return FDP[id]?`<div class="blk dz"><h3>Doses enfant pour <input class="w2${Wok?"":" bad"}" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" value="${esc(Wok?fr(W):$("#w").value)}" aria-label="Poids en kg"> kg</h3><div id="fdn"><p class="dwarn">Saisir le poids de l'enfant (&lt; 40 kg) pour afficher les doses calculées.</p></div><div class="list" id="fdl"></div></div>`:"";const wd=l.some(d=>!d[6]);
+ return `<div class="blk dz">${wd?`<h3>Doses pour <input class="w2${Wok?"":" bad"}" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" value="${esc(Wok?fr(W):$("#w").value)}" aria-label="Poids en kg"> kg</h3>`:`<h3>Doses</h3>`}<div id="fdn">${wd?wNote():""}</div><div class="list" id="fdl">${l.map(doseCard).join("")}</div><button class="lnk" data-go="doses">Toutes les doses au poids ›</button></div>`}
 /* Liens croisés fiche ↔ ordonnance ↔ IDE ↔ physio ↔ score */
 const KT={patho:"Fiche",soin:"Geste",bobo:"Fiche",echo:"Écho",ordo:"Ordo",ide:"IDE",physio:"Physio",pharma:"Pharma"};
 const ideK=t=>"f:ide_"+IDE.findIndex(x=>x[0]==t);
@@ -647,7 +767,7 @@ const SYN=[
  [["ep","embolie"],["f:ep"]],[["eme","etat de mal","convulsion","convulsions","crise","epilepsie"],["f:eme","ide:Crise convulsive"]],
  [["acr","arret","arret cardiaque","rcp","mce","fv","tv","fibrillation ventriculaire","asystolie","defibrillation","rosc","racs"],["f:acr","ide:Arrêt cardiaque"]],
  [["tc","trauma cranien","traumatisme cranien"],["f:tc","f:tcg"]],[["tc grave","tcg","engagement","mydriase","mannitol"],["f:tcg"]],
- [["dilution","dilutions","pse","seringue","debit","ml/h"],["d:Noradrénaline","d:Adrénaline IVSE","d:Midazolam","d:Sufentanil","d:Insuline rapide"]],
+  [["dilution","dilutions","pse","seringue","debit","ml/h"],["d:Noradrénaline","d:Adrénaline IVSE","d:Dobutamine","d:Midazolam","d:Sufentanil","d:Propofol","d:Rémifentanil","d:Kétamine","d:HNF","d:Insuline rapide","d:Nicardipine"]],
  [["intox","intoxication","overdose","ts","tentative de suicide","toxique","toxidrome","inconnue"],["f:intox","f:paracet","ide:Intoxication médicamenteuse"]],
  [["agitation","agite","contention","delire","violence","loxapine","olanzapine"],["f:agit","ide:Patient agité"]],
  [["morsure","chien","chat","rage"],["f:morsure","f:o_morsure"]],[["sepsis","choc septique","septique"],["f:sepsis"]],
@@ -657,30 +777,40 @@ const SYN=[
  [["senior","reanimateur","appeler"],[]],[["polytrauma","polytraumatise","traumatise grave","traumatise severe"],["f:choch","ide:Polytraumatisé","f:tcg"]],
  [["choc hemorragique","hemorragie massive","transfusion massive","damage control","hypotension permissive"],["f:choch"]],
  [["tranexamique","acide tranexamique","exacyl","txa"],["f:choch","p:Acide tranexamique","d:Acide tranexamique"]],
- [["thrombolyse ep","alteplase","actilyse","embolectomie"],["f:ep","d:Altéplase"]]];
+  [["thrombolyse ep","alteplase","actilyse","embolectomie"],["f:ep","d:Altéplase"]],
+  [["vitamine k","konakion","phytomenadione","avk","antivitamine k"],["d:Vitamine K","d:CCP (PPSB)","f:ih_hemorragie_aco"]],[["ppsb","ccp","kanokad","octaplex","complexe prothrombinique"],["d:CCP (PPSB)","f:ih_hemorragie_aco"]],
+  [["idarucizumab","praxbind","dabigatran"],["d:Idarucizumab","f:ih_hemorragie_aco"]],[["protamine"],["d:Protamine","f:ih_hemorragie_aco"]],
+  [["nicardipine","loxen"],["d:Nicardipine","f:cardio_hta"]],[["urapidil","eupressyl"],["d:Urapidil","f:cardio_hta"]],[["adenosine","krenosin","tsv","bouveret"],["d:Adénosine","f:cardio_tachy"]],
+  [["hydroxocobalamine","cyanokit","cyanure","cyanures"],["d:Hydroxocobalamine","f:nm_tox_cyanure"]],[["dobutamine","dobutrex","inotrope"],["d:Dobutamine","f:re_choc_cardiogenique"]],
+  [["propofol","diprivan"],["d:Propofol"]],[["remifentanil","ultiva"],["d:Rémifentanil"]]];
 const lev=(a,b)=>{const m=a.length,n=b.length;let d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]==b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const wordsOf=x=>[...new Set(x.split(/[^a-z0-9+]+/).filter(w=>w.length>=4))];
 let IDX=null;
 function buildIdx(){const L=[];const pk=n=>"f:m_"+PHA.findIndex(x=>x[0]==n);
- F.forEach(f=>{const T=norm(f.t),B=norm([f.c,f.rx||"",...f.b.map(b=>b[0]+" "+b[1])].join(" "));L.push({key:"f:"+f.id,f,T,B,tw:wordsOf(T),bw:wordsOf(B),bonus:{patho:40,soin:35,echo:30,bobo:30,ordo:12,ide:8,pharma:10,physio:4}[f.k]||0})});
+  F.forEach(f=>{const T=norm(f.t),B=norm([f.c,f.rx||"",...f.b.map(b=>b[0]+" "+b[1]),(f.edn||[]).map(n=>"item "+n+" edn "+n).join(" ")].join(" "));L.push({key:"f:"+f.id,f,T,B,tw:wordsOf(T),bw:wordsOf(B),bonus:{patho:40,soin:35,echo:30,bobo:30,ordo:12,ide:8,pharma:10,physio:4}[f.k]||0})});
  SC.forEach(x=>{const T=norm(x.t),B=norm(x.d+" "+x.it.map(i=>i.l).join(" "));L.push({key:"s:"+x.id,sc:x,T,B,tw:wordsOf(T),bw:wordsOf(B),bonus:20})});
  D.forEach((d,i)=>{const T=norm(d[0]),B=norm([d[1],d[2],d[6]||"",d[7]||""].join(" "));L.push({key:"d:"+i,d,T,B,tw:wordsOf(T),bw:wordsOf(B),bonus:0})});
  const syn=SYN.map(([ks,ts])=>[ks,ts.flatMap(t=>{const[a,b]=[t.slice(0,t.indexOf(":")),t.slice(t.indexOf(":")+1)];if(a=="ide")return[ideK(b)];if(a=="p")return[pk(b)];if(a=="d")return D.map((d,i)=>d[0]==b?"d:"+i:null).filter(Boolean);return[t]})]);
  IDX={L,syn}}
-function wsc(tok,e){const short=tok.length<=3,re=new RegExp("(^|[^a-z0-9])"+reEsc(tok)+"($|[^a-z0-9])");
- if(e.T==tok)return 1000;if(e.T.startsWith(tok)&&(!short||re.test(e.T)))return 800;if(re.test(e.T))return 600;if(!short&&e.T.includes(tok))return 400;
- if(re.test(e.B))return 150;if(!short&&tok.length>=4&&e.B.includes(tok))return 60;
- if(tok.length>=6){const dm=tok.length>=8?2:1,ok=w=>Math.abs(w.length-tok.length)<=dm&&lev(w,tok)<=dm;if(e.tw.some(ok))return 450;if(e.bw.some(ok))return 40}
- return 0}
-function doSearch(q){if(!IDX)buildIdx();const n=norm(q).trim(),toks=n.split(/[\s,;'’]+/).filter(t=>t.length>=2&&!["de","du","la","le","les","des","au","aux","en","et","un","une","pour","sur","avec"].includes(t));const sc=new Map();
+/* Recherche approximative : seulement si AUCUN résultat exact/préfixe, même 1re lettre, jamais sur les doses ni les monographies (« vitamine K » ≠ kétamine) */
+const FZ=new Map(),SQ=new Map(),RE=new Map();let VOC=null;
+function fuzzy(tok){let r=FZ.get(tok);if(r)return r;if(!VOC){VOC=new Set();IDX.L.forEach(e=>{if(e.d||(e.f&&e.f.k=="pharma"))return;e.tw.forEach(w=>VOC.add(w));e.bw.forEach(w=>VOC.add(w))})}
+ const dm=tok.length>=8?2:1;r=new Set();for(const w of VOC)if(w[0]==tok[0]&&Math.abs(w.length-tok.length)<=dm&&lev(w,tok)<=dm)r.add(w);FZ.set(tok,r);return r}
+function wsc(tok,e,fz){const short=tok.length<=3;let re=RE.get(tok);if(!re){re=new RegExp("(^|[^a-z0-9])"+reEsc(tok)+"($|[^a-z0-9])");RE.set(tok,re)}
+  if(e.T==tok)return 1000;if(e.T.startsWith(tok)&&(!short||re.test(e.T)))return 800;if(re.test(e.T))return 600;if(!short&&e.T.includes(tok))return 400;
+  if(re.test(e.B))return 150;if(!short&&tok.length>=4&&e.B.includes(tok))return 60;
+  if(fz&&tok.length>=6&&!e.d&&!(e.f&&e.f.k=="pharma")){const s=fuzzy(tok);if(e.tw.some(w=>s.has(w)))return 450;if(e.bw.some(w=>s.has(w)))return 40}
+  return 0}
+function doSearch(q){if(!IDX)buildIdx();const n=norm(q).trim();let r=SQ.get(n);if(r)return r;r=doSearch1(n,false);if(!r.it.length&&!r.d.length){r=doSearch1(n,true);r.fz=true}if(SQ.size>300)SQ.clear();SQ.set(n,r);return r}
+function doSearch1(n,fz){const toks=n.split(/[\s,;'’]+/).filter(t=>t.length>=2&&!["de","du","la","le","les","des","au","aux","en","et","un","une","pour","sur","avec"].includes(t));const sc=new Map();
  for(const[ks,ts]of IDX.syn){let v=0;if(ks.includes(n))v=950;else if(ks.some(k=>k.includes(" ")?n.includes(k):toks.includes(k)&&(toks.length==1||toks.every(t=>ks.some(kk=>kk.includes(t)||t.includes(kk))))))v=700;if(v)ts.forEach((k,i)=>sc.set(k,Math.max(sc.get(k)||0,i?Math.max(300,v-150*i):v+150)))}
- const res=[];for(const e of IDX.L){let s=sc.get(e.key)||0,all=toks.length>0;for(const t of toks){const v=wsc(t,e);if(!v)all=false;s+=v}if(n.length>=2){const v=e.T==n?600:0;s+=v}
+  const res=[];for(const e of IDX.L){let s=sc.get(e.key)||0,all=toks.length>0;for(const t of toks){const v=wsc(t,e,fz);if(!v)all=false;s+=v}if(n.length>=2){const v=e.T==n?600:0;s+=v}
   if(s>0&&(toks.length<2||all||sc.get(e.key))){if(all&&toks.length>1)s+=200;res.push({e,s:s+e.bonus})}}
  res.sort((a,b)=>b.s-a.s);
  const it=res.filter(r=>!r.e.d).slice(0,25).map(({e})=>e.sc?item(e.key,"Score",e.sc.t,e.sc.d):item(e.key,KT[e.f.k]||"Fiche",e.f.t,e.f.k=="pharma"?e.f.cl:e.f.c));
- const d=res.filter(r=>r.e.d&&r.s>=100).slice(0,8).map(r=>r.e.d);return{it,d}}
+  const d=fz?[]:res.filter(r=>r.e.d&&r.s>=100).slice(0,10).map(r=>({d:r.e.d,s:r.s}));return{it,d}}
 
 /* ---------- GLOSSAIRE des abréviations ---------- */
 const GL=[["AAG","Asthme aigu grave"],["ACM","Artère cérébrale moyenne (Doppler transcrânien)"],["ACR","Arrêt cardio-respiratoire"],["AESP","Activité électrique sans pouls (rythme non choquable)"],["AI","Aide inspiratoire : réglage de VNI qui aide chaque inspiration"],["AIT","Accident ischémique transitoire"],["AOD","Anticoagulant oral direct (apixaban, rivaroxaban, dabigatran, édoxaban)"],["AVK","Antivitamine K"],["BAV","Bloc atrioventriculaire"],["BAVU","Ballon autoremplisseur à valve unidirectionnelle (ventilation au masque)"],["BBG / BBD","Bloc de branche gauche / droit"],["BLUE","Protocole d'échographie pulmonaire de la détresse respiratoire (Lichtenstein) : profils A, B, PLAPS"],["BPCO","Bronchopneumopathie chronique obstructive"],["CAT","Conduite à tenir"],["CCMU","Classification clinique des malades des urgences (gravité de 1 à 5, plus P et D)"],["CCP","Concentré de complexe prothrombinique (antagonisation des anticoagulants)"],["CCVG","Chambre de chasse du ventricule gauche : juste sous la valve aortique, sert au calcul du débit"],["CEE","Choc électrique externe"],["CGR","Concentré de globules rouges"],["CI","Contre-indication"],["CPAP","Pression positive continue : VNI à un seul niveau de pression"],["DTC","Doppler transcrânien"],["ECMO","Assistance extracorporelle (oxygénation par membrane), circulatoire ou respiratoire"],["ECMU","Échographie clinique en médecine d'urgence (terme SFMU du POCUS)"],["eFAST","FAST étendue : FAST + recherche de pneumothorax et d'hémothorax"],["EIC","Espace intercostal"],["EME","État de mal épileptique"],["EP","Embolie pulmonaire"],["EtCO2","CO2 en fin d'expiration (capnographie)"],["FAST","Échographie du traumatisé : recherche d'épanchement péritonéal et péricardique"],["FEVG","Fraction d'éjection du ventricule gauche"],["GCS","Score de Glasgow"],["GDS","Gaz du sang"],["HBPM","Héparine de bas poids moléculaire"],["HDH","Hémorragie digestive haute"],["HNF","Héparine non fractionnée"],["HTIC","Hypertension intracrânienne"],["IA","Insuffisance aortique"],["IDE","Infirmier(ère) diplômé(e) d'État"],["IO","Voie intra-osseuse"],["IOT","Intubation orotrachéale"],["IP","Index de pulsatilité (Doppler)"],["ISR","Induction en séquence rapide (intubation en urgence)"],["ITV / VTI","Intégrale temps-vitesse (Doppler sous-aortique) : reflet du volume d'éjection"],["IVD","Injection intraveineuse directe"],["IVSE","Intraveineux à la seringue électrique"],["MCE","Massage cardiaque externe"],["OAP","Œdème aigu du poumon"],["P2Y12","Inhibiteur du récepteur plaquettaire P2Y12 (clopidogrel, ticagrélor, prasugrel)"],["PAM","Pression artérielle moyenne"],["PAS / PAD","Pression artérielle systolique / diastolique"],["PEP","Pression expiratoire positive"],["PFC","Plasma frais congelé"],["PLAPS","Syndrome alvéolaire et/ou pleural postéro-latéral (point d'écho pulmonaire)"],["PNO","Pneumothorax"],["POD","Pression de l'oreillette droite"],["PSE","Pousse-seringue électrique"],["PSGA / PSPA","Coupes parasternales grand axe / petit axe (écho cardiaque)"],["RACS","Retour à une activité circulatoire spontanée"],["RAI","Recherche d'agglutinines irrégulières (bilan avant transfusion)"],["RCP","Réanimation cardio-pulmonaire"],["RUSH","Écho du choc indifférencié : pompe, réservoir, tuyaux"],["SAMU / SMUR","Service d'aide médicale urgente (régulation, 15) / Structure mobile d'urgence et de réanimation"],["SCA ST+","Syndrome coronarien aigu avec sus-décalage du segment ST"],["TAPSE","Excursion systolique de l'anneau tricuspide (en TM) : fonction du VD"],["TC","Traumatisme crânien"],["TCA","Temps de céphaline activée"],["TM","Temps-mouvement (mode M) : une ligne de l'image suivie dans le temps"],["TVP","Thrombose veineuse profonde"],["TXA","Acide tranexamique"],["USC / USIC","Unité de surveillance continue / Unité de soins intensifs cardiologiques"],["VCI","Veine cave inférieure"],["VD / VG","Ventricule droit / gauche"],["VExUS","Score échographique de congestion veineuse (VCI + Doppler sus-hépatique, porte, intra-rénal)"],["VNI","Ventilation non invasive"],["VSH","Veines sus-hépatiques"],["VVP","Voie veineuse périphérique"],["Vm / Vs / Vd","Vitesses moyenne, systolique, diastolique (Doppler)"],["Anéchogène","Noir à l'écho : ne renvoie pas d'ultrasons (liquide)"],["Hypo- / hyperéchogène","Plus sombre / plus clair que le tissu voisin"],["Lignes A / B","Écho pulmonaire : A = répétitions horizontales de la plèvre (poumon aéré) ; B = traits verticaux (interstitium chargé)"],["Point poumon","Endroit où le glissement réapparaît : signe de pneumothorax"],["Pléthorique","Se dit d'une VCI large, sans variation respiratoire"],["McConnell","Akinésie de la paroi libre du VD avec apex qui bouge (évocateur d'EP)"],["Point J","Jonction entre la fin du QRS et le segment ST : repère de mesure du sus-décalage"],["Miroir","Sous-décalage du ST dans les dérivations opposées au territoire en sus-décalage"],["Sgarbossa","Critères d'infarctus sur bloc de branche gauche ou rythme électro-entraîné"]].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
@@ -690,12 +820,12 @@ function glosView(){return `<input id="gq" type="search" placeholder="Filtrer : 
 const views={
 home(){const fv=fav.map(id=>F.find(f=>f.id==id)).filter(Boolean);
  return `<div class="hero">
- <button class="r" data-o="f:acr">ACR<small>algorithme</small></button><button class="r" data-o="f:ana">Anaphylaxie<small>adrénaline</small></button><button class="r" data-o="f:isr">ISR<small>doses ${Wok?fr(W)+" kg":"poids ?"}</small></button>
+  <button class="r" data-o="${PED()?"f:pd_acr":"f:acr"}">ACR${PED()?" enfant":""}<small>${PED()?"doses "+fr(W)+" kg":"algorithme"}</small></button><button class="r" data-o="f:ana">Anaphylaxie<small>adrénaline</small></button><button class="r" data-o="f:isr">ISR<small>doses ${Wok?fr(W)+" kg"+(Wdef?" (défaut)":""):"poids ?"}</small></button>
  <button data-go="presc">Ordonnances<small>${ORD.length} types</small></button><button data-go="ide">Consignes IDE<small>${IDE.length} situations</small></button><button data-go="ecg">ECG<small>territoires, ST+</small></button>
- <button class="q" data-go="daily">QCM du jour<small>${dailyCard()}</small></button><button data-go="sim">Simulateur écho<small>sonde + mesures</small></button><button data-go="cases">Patient virtuel<small>&lt; 10 min</small></button></div>
- <button class="lnk" data-go="glos">Glossaire des abréviations (IDE, PAM, VCI…) ›</button>
+ <button class="q" data-go="daily">QCM du jour<small>${dailyCard()}</small></button><button data-go="sim">Simulateur écho<small>sonde + mesures</small></button><button class="r" data-o="f:re_amines">Choc · amines<small>noradré ${Wok?fr(W)+" kg":"poids ?"}</small></button></div>
+  <div class="lnks"><button class="lnk" data-go="revise">Réviser : ${QZ.length} QCM (écho + EDN) ›</button><button class="lnk" data-go="glos">Glossaire des abréviations ›</button></div>
  <div class="h2">Favoris</div>${fv.length?`<div class="list">${fv.map(fiItem).join("")}</div>`:`<div class="empty">Touchez ☆ dans une fiche pour l'épingler ici.</div>`}
- <p class="note">Aide-mémoire personnel pour médecin : vérifier les doses, CI et protocoles locaux. Données enregistrées sur cet appareil uniquement.</p>`},
+  <p class="note">Aide-mémoire personnel pour médecin : vérifier les doses, CI et protocoles locaux. Données enregistrées sur cet appareil uniquement.<br><span class="ver">Version ${esc(APP_V)}</span></p>`},
 patho(){const k=(sub.pmode||"Fiches")=="Fiches"?"patho":"physio",key="c_"+k,cats=["Tout",...new Set(F.filter(f=>f.k==k).map(f=>f.c))],c=cats.includes(sub[key])?sub[key]:"Tout";
  return seg("pmode",["Fiches","Physiopath"])+seg(key,cats)+(k=="physio"?`<p class="dwarn" style="color:var(--mut)">Mécanisme en 3 lignes + ce qu'il faut en retenir pour la prise en charge.</p>`:"")+`<div class="list">${F.filter(f=>f.k==k&&(c=="Tout"||f.c==c)).map(fiItem).join("")}</div>`},
 presc(){const k=(sub.presc||"Ordonnances")=="Ordonnances"?"ordo":"ide";
@@ -703,10 +833,14 @@ presc(){const k=(sub.presc||"Ordonnances")=="Ordonnances"?"ordo":"ide";
 pharma(){if((sub.pharma||"Monographies")=="Doses au poids")return seg("pharma",["Monographies","Doses au poids"])+views.doses();
  return seg("pharma",["Monographies","Doses au poids"])+`<div class="list">${F.filter(f=>f.k=="pharma").sort((a,b)=>a.t.localeCompare(b.t,"fr")).map(f=>item("f:"+f.id,"t½",f.t,f.cl+" · "+f.b[1][1].split(" ;")[0])).join("")}</div>`},
 scores(){return `<div class="list">${SC.map(scItem).join("")}</div>`},
-doses(){const cats=["Tout",...new Set(D.map(d=>d[1]))],c=sub.doses||"Tout";
- return `<p class="dwarn">Calculs pour ${Wok?fr(W)+" kg":"—"} (modifiable en haut). Adulte. Vérifier avant administration. Seringues : concentration à régler selon le protocole du service.</p>`+wNote()+seg("doses",cats)+`<div class="list">${D.filter(d=>c=="Tout"||d[1]==c).map(doseCard).join("")}</div>`},
+doses(){const DV=D.filter(dVis),cats=["Tout",...new Set(DV.map(d=>d[1]))],c=cats.includes(sub.doses)?sub.doses:"Tout";
+  const VIT=(PED()?FDP.pd_acr.concat([["Midazolam","EME enfant (IV)"],["Kétamine","Induction enfant"]]):[["Adrénaline","ACR"],["Adrénaline IVSE","Choc réfractaire"],["Noradrénaline","PSE, dose de départ"],["Kétamine","Induction"],["Rocuronium","Curarisation ISR"],["Succinylcholine","Curarisation ISR"]]).map(([n,i])=>dfind(n,i)).filter(Boolean);
+  const rest=DV.filter(d=>(c=="Tout"||d[1]==c)&&!(c=="Tout"&&VIT.includes(d))).sort((a,b)=>PED()?isPed(b)-isPed(a):0);
+  return `<p class="dwarn">Calculs pour ${Wok?fr(W)+" kg":"—"}${Wdef&&Wok?" (PAR DÉFAUT)":""} (modifiable en haut).${PED()?"":" Adulte."} Vérifier avant administration. Seringues : concentration à régler selon le protocole du service.</p>`+wNote()+seg("doses",cats)
+   +(c=="Tout"&&VIT.length?`<div class="blk dz vg"><h3>Urgence vitale${PED()?" · enfant":""}</h3><div class="list">${VIT.map(doseCard).join("")}</div></div><div class="h2">Toutes les doses</div>`:"")+`<div class="list">${rest.map(doseCard).join("")}</div>`},
 soins(){const c=sub.soins||"Gestes",gc=["Tout",...new Set(F.filter(f=>f.k=="soin").map(f=>f.c))],g=gc.includes(sub.c_soin)?sub.c_soin:"Tout";return seg("soins",["Gestes","Bobologie","Glossaire"])+(c=="Glossaire"?glosView():(c=="Gestes"?seg("c_soin",gc):"")+`<div class="list">${F.filter(f=>f.k==(c=="Gestes"?"soin":"bobo")&&(c!="Gestes"||g=="Tout"||f.c==g)).map(fiItem).join("")}</div>`)},
-echo(){const c=sub.echo||"Simulateur",L=`<div class="empty">Chargement…</div>`;return seg("echo",["Simulateur","ECG","Patients virtuels","Compte rendu","Fiches","Testing","Progression"]).replace('class="seg"','class="seg wrap"')+(c=="Simulateur"?`<div id="simroot">${L}</div>`:c=="ECG"?`<div id="ecgroot">${L}</div>`:c=="Patients virtuels"?`<div id="casesroot">${L}</div>`:c=="Compte rendu"?`<div id="crroot">${L}</div>`:c=="Fiches"?`<div class="list">${F.filter(f=>f.k=="echo").map(fiItem).join("")}</div>`:c=="Testing"?quizStart():progress())},
+echo(){const c=sub.echo||"Simulateur",L=`<div class="empty">Chargement…</div>`;return seg("echo",["Simulateur","ECG","Patients virtuels","Compte rendu","Fiches","Testing","Progression"])+(c=="Simulateur"?`<div id="simroot">${L}</div>`:c=="ECG"?`<div id="ecgroot">${L}</div>`:c=="Patients virtuels"?`<div id="casesroot">${L}</div>`:c=="Compte rendu"?`<div id="crroot">${L}</div>`:c=="Fiches"?`<div class="list">${F.filter(f=>f.k=="echo").map(fiItem).join("")}</div>`:c=="Testing"?quizStart("echo"):progress())},
+revise(){return Q.on&&Q.src=="revise"?`<div id="qz"></div>`:quizStart("revise")+progress()},
 daily(){if(Q.on&&Q.src=="daily")return `<div id="qz"></div>`;const D=dget(),t=today(),sc=store.get("dsc",{}),d=D[t],ks=Object.keys(D).sort().reverse().filter(k=>k!=t);
  return `<div class="qz"><div class="meta"><span>QCM du jour · ${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</span></div>
  ${d?`<h3>${esc(d.theme)}</h3><p style="margin-top:0;color:var(--mut)">${d.questions.length} question${d.questions.length>1?"s":""}${d.src?" · "+esc(d.src):""}${sc[t]?` · fait : ${sc[t].s}/${sc[t].n}`:""}</p><div class="btns"><button class="btn" data-daily="${t}">${sc[t]?"Refaire":"Commencer"}</button></div>`:`<h3>Pas encore de QCM aujourd'hui</h3><p style="margin-top:0;color:var(--mut)">Il arrive chaque matin avec la fiche urgences (synchronisation automatique quand l'appli est ouverte depuis Claude, sinon import depuis le mail ci-dessous). Une fois reçu, il reste disponible hors ligne.</p>`}
@@ -714,10 +848,15 @@ daily(){if(Q.on&&Q.src=="daily")return `<div id="qz"></div>`;const D=dget(),t=to
  <div class="h2">Jours précédents</div>${ks.length?`<div class="list">${ks.map(k=>`<button class="it" data-daily="${k}"><span class="tg">${new Date(k+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span><span class="tt">${esc(D[k].theme)}<span class="sb">${D[k].questions.length} question${D[k].questions.length>1?"s":""}${sc[k]?` · ${sc[k].s}/${sc[k].n}`:" · pas fait"}</span></span></button>`).join("")}</div>`:`<div class="empty">Rien encore.</div>`}
  <details class="blk" style="margin-top:14px"><summary>Importer un QCM collé depuis le mail</summary><textarea id="imp" rows="5" style="width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:14px ui-monospace,monospace;padding:8px" placeholder='{"date":"2026-12-08","theme":"…","questions":[…]}'></textarea><button class="btn alt" data-import style="margin-top:8px">Importer</button> <span id="impr" class="note"></span></details>`},
 search(q){const r=doSearch(q),g=glosHits(q),gw=/^(glossaire|abreviations?|sigles?)$/.test(norm(q).trim());
- return (g.length||gw?`<div class="blk" style="margin-bottom:10px">${g.map(([a,d])=>`<div><b>${esc(a)}</b> : ${esc(d)}</div>`).join("")}<button class="lnk" data-go="glos">Glossaire des abréviations ›</button></div>`:"")+((r.it.length?`<div class="list">${r.it.join("")}</div>`:"")+(r.d.length?`<div class="h2">Doses (${Wok?fr(W)+" kg":"poids invalide"})</div><div class="list">${r.d.map(doseCard).join("")}</div>`:"")||(g.length||gw?"":`<div class="empty">Aucun résultat pour « ${esc(q)} »</div>`))}
+  let ds=r.d.filter(x=>dVis(x.d));if(PED())ds=ds.slice().sort((a,b)=>isPed(b.d)-isPed(a.d));const top=ds.length?Math.max(...ds.map(x=>x.s)):0;ds=ds.slice(0,top>=400?6:4).map(x=>x.d);
+  const dz=ds.length?`<div class="h2">Doses (${Wok?fr(W)+" kg"+(Wdef?", par défaut":""):"poids invalide"})</div><div class="list">${ds.map(doseCard).join("")}</div>`:"";
+  const N=searchAll?r.it.length:12,li=a=>a.length?`<div class="list">${a.join("")}</div>`:"",more=r.it.length>N?`<button class="lnk" data-more>Voir ${r.it.length-N} autre${r.it.length-N>1?"s":""} résultat${r.it.length-N>1?"s":""} ›</button>`:"";
+  const fl=r.it.slice(0,N),body=top>=400||!dz?dz+(fl.length?`<div class="h2">Fiches${r.fz?" (orthographe approchée)":""}</div>`:"")+li(fl)+more:li(fl.slice(0,3))+dz+(fl.length>3?`<div class="h2">Autres fiches</div>`+li(fl.slice(3)):"")+more;
+  return (g.length||gw?`<div class="blk" style="margin-bottom:10px">${g.map(([a,d])=>`<div><b>${esc(a)}</b> : ${esc(d)}</div>`).join("")}<button class="lnk" data-go="glos">Glossaire des abréviations ›</button></div>`:"")+(body||(g.length||gw?"":`<div class="empty">Aucun résultat pour « ${esc(q)} »</div>`))}
 };
 
-function render(){const q=$("#q").value.trim(),at=tab=="daily"?"home":tab;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==at&&!q));
+let searchAll=false;
+function render(){const q=$("#q").value.trim(),at=tab=="daily"||tab=="revise"?"home":tab;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==at&&!q));
  V.innerHTML=q?views.search(q):views[tab]();if(Q.on&&$("#qz"))drawQ();mountSim();segHint()}
 function segHint(){document.querySelectorAll(".seg").forEach(x=>x.classList.toggle("more",x.scrollWidth>x.clientWidth+4&&x.scrollLeft+x.clientWidth<x.scrollWidth-4))}
 document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("seg"))segHint()},true);addEventListener("resize",segHint);
@@ -727,23 +866,26 @@ const FIG={fast:`<svg viewBox="-10 0 340 260" role="img" aria-label="Fenêtres e
 let cur=null;
 function rxText(f){return f.rxf?f.rxf(Wok?W:null):f.rx}
 const FID=()=>window._fid||(window._fid=new Map(F.map(f=>[f.id,f])));
-function lnk(l){let h=esc(l);const m=l.match(/^(.*?)\s+—\s+(https?:\/\/\S+)\s*$/);
+function lnk(l){const m=l.match(/^(.*?)\s+—\s+(https?:\/\/\S+)\s*$/);
  if(m){const u=m[2],d=u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(m[1])}</a> <span class="host">${esc(d)}${/youtu/.test(d)?" ▶":""}</span>`}
- h=h.replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</a>`);
- return h.replace(/\b([a-z]{2,3}_[a-z0-9_]+|[a-z]{2,8})\b/g,(x,id,o,str)=>{if(!/fiche\s*$/i.test(str.slice(Math.max(0,o-8),o))&&!/_/.test(id))return x;const f=FID().get(id);return f?`<button class="lnk in" data-o="f:${id}">${esc(f.t)}</button>`:x})}
+  /* URL et texte traités séparément : jamais de remplacement dans un href ; « fiche(s) xxx » ou id avec _ (cardio_*, m_*, o_*…) */
+  return l.split(/(https?:\/\/[^\s<]+)/).map((seg,i)=>{
+   if(i%2)return `<a href="${esc(seg)}" target="_blank" rel="noopener">${esc(seg.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])}</a>`;
+   return esc(seg).replace(/(\bfiches?\s+)?\b([a-z][a-z0-9]*(?:[_-][a-z0-9]+)*)\b/g,(x,pre,id)=>{const f=FID().get(id);
+    if(!f||(!pre&&!id.includes("_")))return x;return `${pre||""}<a class="lnk in" href="#" data-o="f:${id}">${esc(f.t)}</a>`})}).join("")}
 function blkHTML([n,txt]){const sen=/^(Appeler|Gravité \/ appeler)/.test(n),src=/^(Sources|Vidéo)/.test(n);return `<div class="blk${sen?" sen":/CAT|Immédiat|Dans l'heure|T0|Induction|Engagement|D'abord|Étapes/.test(n)?" cat":""}${src?" src":""}"><h3>${esc(n)}</h3><ul>${txt.split("|").map(l=>`<li>${lnk(l)}</li>`).join("")}</ul></div>`}
 function openSheet(key){const[t,id]=key.split(":");let h="",title="";
  if(t=="f"){const f=F.find(x=>x.id==id);if(!f)return;cur=f.id;title=f.t;
-  h=(f.fig?`<div class="fig">${FIG[f.fig]}</div>`:"")+(f.mn?`<p class="mn">${esc(f.mn)}</p>`:"")+(f.rx?`<div class="blk"><pre class="rx" id="rx">${esc(rxText(f))}</pre></div><button class="btn" data-copy>Copier l'ordonnance</button>`:"")
+   h=(f.lvl||f.edn?`<p class="mn">${f.lvl=="avance"?`<span class="lvl av">Avancé</span>`:f.lvl=="base"?`<span class="lvl">Socle</span>`:""}${f.edn?`EDN item ${esc(f.edn.join(", "))}`:""}</p>`:"")+(f.fig?`<div class="fig">${FIG[f.fig]}</div>`:"")+(f.mn?`<p class="mn">${esc(f.mn)}</p>`:"")+(f.rx?`<div class="blk"><pre class="rx" id="rx">${esc(rxText(f))}</pre></div><button class="btn" data-copy>Copier l'ordonnance</button>`:"")
    +(f.k=="ide"?`<div class="blk" id="rx"><h3>${esc(f.b[0][0])}</h3><ul>${f.b[0][1].split("|").map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div><button class="btn" data-copy>Copier les consignes</button>`:fdBlock(f.id)+f.b.map(blkHTML).join(""));
   if(f.k=="echo"){const qc={Trauma:"FAST",Choc:"Cœur",Gestes:"Vasculaire","Écho":"Cœur"}[f.c]||f.c;h+=`<button class="btn" data-quiz="${esc(qc)}">Me tester : ${esc(qc)}</button>`}
   h+=relBlock("f:"+f.id);$("#sfav").style.visibility="visible"}
  else{const s=SC.find(x=>x.id==id);if(!s)return;cur=null;title=s.t;$("#sfav").style.visibility="hidden";
   h=`<div class="blk score" id="sc" data-id="${s.id}">${s.it.map((it,i)=>it.o?`<div class="row"><label for="i${i}">${esc(it.l)}</label><select id="i${i}">${it.o.map(([l,p])=>`<option value="${p}">${esc(l)} (${p>0?"+":""}${p})</option>`).join("")}</select></div>`:`<div class="row"><label for="i${i}">${esc(it.l)}</label><span style="color:var(--mut);font-size:13px">${it.p>0?"+":""}${it.p}</span><input type="checkbox" id="i${i}" value="${it.p}"></div>`).join("")}</div><div class="res"><b id="sv">0</b><span id="sr"></span></div><div id="sl"></div><p class="note">${esc(s.d)}</p>`+relBlock("s:"+s.id)}
  $("#stitle").textContent=title;$("#sbody").innerHTML=h;$("#sfav").textContent=fav.includes(cur)?"★":"☆";$("#sfav").classList.toggle("on",fav.includes(cur));
- $("#sheet").classList.add("open");$("#sheet").scrollTop=0;if(t=="s"){if(s0())calc()}}
+  const sh=$("#sheet");sh.classList.add("open");sh.inert=false;sh.scrollTop=0;[V,$("#nav"),$(".top")].forEach(x=>x.inert=true);$("#sfav").setAttribute("aria-pressed",String(!!cur&&fav.includes(cur)));$("#stitle").focus({preventScroll:true});if(t=="s"){if(s0())calc()}}
 function refreshW(){/* recalcule sans perdre le focus du champ poids */
- wUI();const l=$("#fdl");if(l&&cur){l.innerHTML=fdList(cur).map(doseCard).join("");const n=$("#fdn");if(n)n.innerHTML=wNote()}
+ wUI();const l=$("#fdl");if(l&&cur){const L=fdList(cur);l.innerHTML=L.map(doseCard).join("");const n=$("#fdn");if(n)n.innerHTML=L.length?wNote():FDP[cur]?`<p class="dwarn">Saisir le poids de l'enfant (&lt; 40 kg) pour afficher les doses calculées.</p>`:""}
  const f=cur&&F.find(x=>x.id==cur);if(f&&f.rxf&&$("#rx"))$("#rx").textContent=rxText(f);
  if(document.activeElement!==$("#w"))$("#w").value=Wok?fr(W):$("#w").value;
  document.querySelectorAll(".w2").forEach(x=>{if(x!==document.activeElement)x.value=Wok?fr(W):x.value});
@@ -754,30 +896,35 @@ function calc(){const box=$("#sc"),s=SC.find(x=>x.id==box.dataset.id);let v=0;
  box.querySelectorAll("select").forEach(x=>v+=+x.value);box.querySelectorAll("input:checked").forEach(x=>v+=+x.value);
  $("#sv").textContent=fmt(v);$("#sr").textContent=s.r(v);
  const lk=s.id=="gcs"&&v<=8?[["f:isr","ISR : intubation"],["f:tcg","TC grave"]]:s.id=="macocha"&&v>=3?[["f:isr","ISR : plan B"]]:[];$("#sl").innerHTML=lk.length?`<div class="btns">${lk.map(([k,t])=>`<button class="btn alt" data-o="${k}">${t} ›</button>`).join("")}</div>`:""}
-const closeSheet=()=>{$("#sheet").classList.remove("open")};
+const closeSheet=()=>{const sh=$("#sheet");if(!sh.classList.contains("open"))return;sh.classList.remove("open");sh.inert=true;[V,$("#nav"),$(".top")].forEach(x=>x.inert=false)};
 
 /* ---------- QUIZ ---------- */
 const Q={on:false,items:[],keys:[],i:0,ok:0,ans:null};
-let qcat="Tout";
-function quizStart(){if(Q.on&&Q.src=="echo")return `<div id="qz"></div>`;const cats=["Tout",...new Set(QZ.map(q=>q[0]))];
- return `<div class="qz"><h3>Testing échographie</h3><p style="margin-top:0;color:var(--mut)">Séries de 10 questions tirées au sort, explication après chaque réponse. Les erreurs reviennent plus souvent. Pour les images, passe par le Simulateur en mode Défi.</p>
- <div class="seg">${cats.map(c=>`<button data-qc="${c}" class="${c==qcat?"on":""}">${c}</button>`).join("")}</div>
- <div class="btns"><button class="btn" data-quiz="${qcat}">Lancer 10 questions</button><button class="btn alt" data-quiz="${qcat}" data-n="99">Toutes (${qcat=="Tout"?QZ.length:QZ.filter(q=>q[0]==qcat).length})</button></div></div>`}
+/* Progression indexée par QCM (thème + début de l'énoncé), plus par position ; migration unique des anciennes clés numériques */
+const qk=q=>q[0]+"|"+q[1].slice(0,60),qg=q=>/^EDN/.test(q[0])?"EDN":"Écho";
+{if(!store.get("errk",false)){const e=store.get("err",{}),o={};for(const[k,v]of Object.entries(e)){const q=/^\d+$/.test(k)&&QZ[+k];o[q?qk(q):k]=v}store.set("err",o);store.set("errk",true)}}
+let qcat="Tout",qgrp="Tout";
+function quizStart(ctx){if(Q.on&&Q.src==ctx)return `<div id="qz"></div>`;if(ctx=="echo"&&qgrp=="EDN")qgrp="Écho";const G=ctx=="echo"?["Écho","EDN","Tout"]:["Tout","Écho","EDN"],g=G.includes(qgrp)?qgrp:G[0],inG=q=>g=="Tout"||qg(q)==g,cats=["Tout",...new Set(QZ.filter(inG).map(q=>q[0]))];if(!cats.includes(qcat))qcat="Tout";
+ const nb=QZ.filter(q=>inG(q)&&(qcat=="Tout"||q[0]==qcat)).length;
+ return `<div class="qz"><h3>${ctx=="echo"?"Testing":"Réviser"} : ${QZ.length} QCM</h3><p style="margin-top:0;color:var(--mut)">Séries de 10 questions tirées au sort, explication après chaque réponse. Les erreurs reviennent plus souvent. Écho : ${QZ.filter(q=>qg(q)=="Écho").length} · EDN (urgences, rang A) : ${QZ.filter(q=>qg(q)=="EDN").length}.</p>
+ <div class="seg">${G.map(x=>`<button data-qg="${esc(x)}" class="${x==g?"on":""}">${esc(x)}</button>`).join("")}</div>
+ <div class="seg">${cats.map(c=>`<button data-qc="${esc(c)}" class="${c==qcat?"on":""}">${esc(c.replace(/^EDN · /,""))}</button>`).join("")}</div>
+ <div class="btns"><button class="btn" data-quiz="${esc(qcat)}" data-g="${esc(g)}">Lancer 10 questions</button><button class="btn alt" data-quiz="${esc(qcat)}" data-g="${esc(g)}" data-n="99">Toutes (${nb})</button></div></div>`}
 function launch(items,keys,meta){Object.assign(Q,{items,keys,i:0,ok:0,ans:null,on:true,ord:null},meta);closeSheet();$("#q").value="";render();scrollTo(0,0)}
-function startQuiz(cat,n=10){const err=store.get("err",{});const pool=QZ.map((q,i)=>i).filter(i=>cat=="Tout"||QZ[i][0]==cat);
- const w=pool.map(i=>({i,r:Math.random()/(1+(err[i]||0))}));w.sort((a,b)=>a.r-b.r);const l=w.slice(0,n).map(x=>x.i);
- tab="echo";sub.echo="Testing";launch(l.map(i=>QZ[i]),l,{src:"echo",cat})}
+function startQuiz(cat,n=10,g="Tout"){const err=store.get("err",{});const pool=QZ.filter(q=>cat=="Tout"?(g=="Tout"||qg(q)==g):q[0]==cat);
+ const w=pool.map(q=>({q,r:Math.random()/(1+(err[qk(q)]||0))}));w.sort((a,b)=>a.r-b.r);const l=w.slice(0,n).map(x=>x.q);
+ const src=tab=="revise"&&!$("#sheet").classList.contains("open")?"revise":"echo";if(src=="echo"){tab="echo";sub.echo="Testing"}launch(l,l.map(qk),{src,cat,g})}
 function startDaily(date){const d=dget()[date];if(!d)return;tab="daily";launch(d.questions.map(x=>[x.cat||d.theme,x.q,x.o,x.a,x.e]),[],{src:"daily",cat:d.theme,date})}
 function drawQ(){const box=$("#qz");if(!box)return;const N=Q.items.length;
  if(Q.i>=N){const p=Math.round(Q.ok/N*100);
-  if(Q.src=="echo"){const h=store.get("hist",[]);h.push({d:Date.now(),c:Q.cat,s:Q.ok,n:N});store.set("hist",h.slice(-50))}else{const sc=store.get("dsc",{});sc[Q.date]={s:Q.ok,n:N};store.set("dsc",sc)}
-  box.outerHTML=`<div class="qz"><h3>${Q.ok} / ${N} — ${p} %</h3><p>${p>=80?"Acquis.":p>=60?"Correct : relis les explications des erreurs.":Q.src=="echo"?"À retravailler : relis les fiches écho du domaine (onglet Écho › Fiches) puis refais une série.":"À retravailler : relis la fiche du jour puis refais la série."}</p><div class="btns">${Q.src=="echo"?`<button class="btn" data-quiz="${esc(Q.cat)}">Nouvelle série</button>`:`<button class="btn" data-daily="${esc(Q.date)}">Refaire</button>`}<button class="btn alt" data-qend>Terminer</button></div></div>`;Q.on=false;return}
- const q=Q.items[Q.i];if(!Q.ord||Q.ord.i!=Q.i){Q.ord={i:Q.i,o:q[2].map((_,k)=>k).sort(()=>Math.random()-.5)}}
+  if(Q.src!="daily"){const h=store.get("hist",[]);h.push({d:Date.now(),c:Q.cat,s:Q.ok,n:N});store.set("hist",h.slice(-50))}else{const sc=store.get("dsc",{});sc[Q.date]={s:Q.ok,n:N};store.set("dsc",sc)}
+  box.outerHTML=`<div class="qz"><h3>${Q.ok} / ${N} — ${p} %</h3><p>${p>=80?"Acquis.":p>=60?"Correct : relis les explications des erreurs.":Q.src!="daily"?(Q.g=="EDN"||/^EDN/.test(Q.cat)?"À retravailler : relis les fiches du thème puis refais une série.":"À retravailler : relis les fiches écho du domaine (onglet Imagerie › Fiches) puis refais une série."):"À retravailler : relis la fiche du jour puis refais la série."}</p><div class="btns">${Q.src!="daily"?`<button class="btn" data-quiz="${esc(Q.cat)}" data-g="${esc(Q.g||"Tout")}">Nouvelle série</button>`:`<button class="btn" data-daily="${esc(Q.date)}">Refaire</button>`}<button class="btn alt" data-qend>Terminer</button></div></div>`;Q.on=false;return}
+ const q=Q.items[Q.i];if(!Q.ord||Q.ord.i!=Q.i){const o=q[2].map((_,k)=>k);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}Q.ord={i:Q.i,o}}
  box.innerHTML=`<div class="qz"><div class="meta"><span>${esc(q[0])}</span><span>${Q.i+1}/${N} · ${Q.ok} ✓</span></div><div class="bar"><i style="width:${Q.i/N*100}%"></i></div><h3>${esc(q[1])}</h3>
  ${Q.ord.o.map(k=>`<button class="opt${Q.ans!=null?(k==q[3]?" good":k==Q.ans?" bad":""):""}" data-a="${k}" ${Q.ans!=null?"disabled":""}>${esc(q[2][k])}</button>`).join("")}
  ${Q.ans!=null?`<div class="exp"><b>${Q.ans==q[3]?"Juste.":"Non."}</b> ${esc(q[4]||"")}</div><div class="btns"><button class="btn" data-next>${Q.i+1<N?"Suivante":"Résultat"}</button></div>`:""}</div>`}
 function answer(k){const q=Q.items[Q.i];Q.ans=k;const good=k==q[3];if(good)Q.ok++;
- if(Q.src=="echo"){const qi=Q.keys[Q.i],err=store.get("err",{}),st=store.get("st",{}),c=q[0];st[c]=st[c]||[0,0];st[c][1]++;if(good){st[c][0]++;err[qi]=Math.max(0,(err[qi]||0)-1)}else err[qi]=(err[qi]||0)+2;store.set("err",err);store.set("st",st)}drawQ()}
+ if(Q.src!="daily"){const qi=Q.keys[Q.i],err=store.get("err",{}),st=store.get("st",{}),c=q[0];st[c]=st[c]||[0,0];st[c][1]++;if(good){st[c][0]++;err[qi]=Math.max(0,(err[qi]||0)-1)}else err[qi]=(err[qi]||0)+2;store.set("err",err);store.set("st",st)}drawQ()}
 function progress(){const st=store.get("st",{}),h=store.get("hist",[]),sim=store.get("simst",{ok:0,n:0});const cats=[...new Set(QZ.map(q=>q[0]))];
  return `<div class="qz"><h3>Progression par domaine</h3>${cats.map(c=>{const[a,n]=st[c]||[0,0],p=n?Math.round(a/n*100):0;return `<div class="stat"><span>${c}</span><span class="m"><i style="width:${p}%"></i></span><b>${n?p+" %":"—"}</b></div>`}).join("")}
  <div class="stat"><span>Simulateur (défis)</span><span class="m"><i style="width:${sim.n?sim.ok/sim.n*100:0}%"></i></span><b>${sim.n?sim.ok+"/"+sim.n:"—"}</b></div>
@@ -805,8 +952,12 @@ function mountMod(id,files,go){const el=$(id);if(!el)return;Promise.all(files.ma
 function mountSim(){mountMod("#simroot",["sim.js"],el=>SIM.mount(el));mountMod("#ecgroot",["ecg.js"],el=>ECG.mount(el));mountMod("#crroot",["sim.js"],el=>SIM.mountCR(el));mountMod("#casesroot",["ecg.js","sim.js","cases.js"],el=>CASES.mount(el))}
 
 /* ---------- ÉVÉNEMENTS ---------- */
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.t){tab=b.dataset.t;$("#q").value="";Q.on=false;render();scrollTo(0,0)}
+document.addEventListener("click",e=>{wTouch();const b=e.target.closest("button,a[data-o]");if(!b)return;if(b.tagName=="A")e.preventDefault();
+ if(b.dataset.t){if(b.dataset.t=="home"&&tab=="home"&&!$("#q").value.trim()&&!Q.on){$("#q").focus();return}tab=b.dataset.t;$("#q").value="";searchAll=false;Q.on=false;render();scrollTo(0,0)}
+ else if(b.id=="thm"){th=TH[(TH.indexOf(th)+1)%3];store.set("th",th);applyTh()}
+ else if(b.hasAttribute("data-more")){searchAll=true;render()}
+ else if(b.dataset.go=="revise"){tab="revise";Q.on=false;closeSheet();$("#q").value="";render();scrollTo(0,0)}
+ else if(b.dataset.qg){qgrp=b.dataset.qg;qcat="Tout";render()}
  else if(b.dataset.o)openSheet(b.dataset.o);
  else if(b.dataset.seg){sub[b.dataset.seg]=b.dataset.v;store.set("sub",sub);if(b.dataset.seg=="echo")Q.on=false;render()}
  else if(b.dataset.go=="quiz"){tab="echo";sub.echo="Testing";Q.on=false;render()}
@@ -819,7 +970,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.go){const g=b.dataset.go;if(g=="presc"||g=="ide"){tab="presc";sub.presc=g=="ide"?"Consignes IDE":"Ordonnances"}else if(g=="pharma"){tab="pharma";sub.pharma="Monographies"}else if(g=="doses"){tab="pharma";sub.pharma="Doses au poids";closeSheet();$("#q").value=""}else if(g=="physio"){tab="patho";sub.pmode="Physiopath"}else if(g=="glos"){tab="soins";sub.soins="Glossaire";closeSheet();$("#q").value=""}render();scrollTo(0,0)}
  else if(b.hasAttribute("data-copy")){const f=F.find(x=>x.id==cur),t=f&&f.k=="ide"?f.t+"\n"+f.b[0][1].split("|").map(l=>"- "+l).join("\n"):$("#rx").textContent;const ok=()=>{b.textContent="Copié ✓";b.classList.add("ok")};const man=()=>{const r=document.createRange();r.selectNodeContents($("#rx"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent="Texte sélectionné : copier"};try{navigator.clipboard.writeText(t).then(ok,man)}catch(e){man()}}
  else if(b.dataset.qc){qcat=b.dataset.qc;render()}
- else if(b.dataset.quiz!=null&&!b.dataset.s)startQuiz(b.dataset.quiz,+(b.dataset.n||10));
+ else if(b.dataset.quiz!=null&&!b.dataset.s)startQuiz(b.dataset.quiz,+(b.dataset.n||10),b.dataset.g||(b.dataset.quiz=="Tout"?"Écho":"Tout"));
  else if(b.dataset.a!=null&&Q.ans==null)answer(+b.dataset.a);
  else if(b.hasAttribute("data-next")){Q.i++;Q.ans=null;drawQ()}
  else if(b.hasAttribute("data-qend")){Q.on=false;render()}
@@ -828,17 +979,30 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("#close").onclick=closeSheet;
 $("#sfav").onclick=()=>{if(!cur)return;fav=fav.includes(cur)?fav.filter(x=>x!=cur):[...fav,cur];store.set("fav",fav);$("#sfav").textContent=fav.includes(cur)?"★":"☆";$("#sfav").classList.toggle("on",fav.includes(cur));render()};
 $("#sbody").addEventListener("change",()=>{if($("#sc"))calc()});
-$("#q").addEventListener("input",render);
+let qT;$("#q").addEventListener("input",()=>{searchAll=false;clearTimeout(qT);qT=setTimeout(render,120)});
 $("#w").addEventListener("input",e=>{setW(e.target.value);refreshW()});
-$("#w").addEventListener("blur",()=>{if(Wok)$("#w").value=fr(W)});
-document.addEventListener("input",e=>{const x=e.target;if(x.classList.contains("w2")){setW(x.value);if(document.activeElement===x&&Wok)$("#w").value=fr(W);refreshW()}
+$("#w").addEventListener("blur",()=>{if(Wok)$("#w").value=fr(W);Wtyping=false;wUI()});
+document.addEventListener("focusout",e=>{if(e.target.classList&&e.target.classList.contains("w2")){Wtyping=false;wUI()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)wExpire()});setInterval(wExpire,60e3);
+document.addEventListener("input",e=>{wTouch();const x=e.target;if(x.classList.contains("w2")){setW(x.value);if(document.activeElement===x&&Wok)$("#w").value=fr(W);refreshW()}
  else if(x.matches("[data-pq],[data-pv],[data-ps]"))pseUpd(x)
  else if(x.id=="gq"){const n=norm(x.value.trim());document.querySelectorAll("#gl .glr").forEach(r=>r.hidden=!!n&&!r.dataset.k.includes(n))}});
 document.addEventListener("change",e=>{if(e.target.matches("[data-ps]"))pseUpd(e.target)});
 function pseUpd(x){const row=x.closest(".pse"),d=D.find(z=>z[0]==row.dataset.pse&&z[8]);if(!d)return;const all=PSE(),c={q:row.querySelector("[data-pq]").value,v:row.querySelector("[data-pv]").value,s:(row.querySelector("[data-ps]")||{}).value||"base"};
  all[d[0]]=c;store.set("pse",all);document.querySelectorAll(`.pse[data-pse="${CSS.escape(d[0])}"] [data-pr]`).forEach(r=>r.textContent=pseCalc(d,c))}
 addEventListener("keydown",e=>{if(e.key=="Escape")closeSheet()});
-if("serviceWorker" in navigator&&location.protocol=="https:"&&!/claude|anthropic/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* Thème : auto → sombre → clair (le CSS data-theme existe) */
+const TH=["auto","dark","light"];let th=store.get("th","auto");if(!TH.includes(th))th="auto";
+function applyTh(){const r=document.documentElement;th=="auto"?r.removeAttribute("data-theme"):r.dataset.theme=th;const b=$("#thm");b.textContent={auto:"◐",dark:"☾",light:"☀"}[th];b.setAttribute("aria-label","Thème : "+{auto:"automatique",dark:"sombre",light:"clair"}[th]);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=th=="light"?"#f2f4f5":"#0b1417"}
+applyTh();
+/* Service worker : bandeau « nouvelle version », mise à jour au toucher (plus de mélange de versions) */
+if("serviceWorker" in navigator&&(location.protocol=="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&!/claude|anthropic/.test(location.host)){
+ const upd=w=>{if($("#upd"))return;const d=document.createElement("button");d.id="upd";d.type="button";d.setAttribute("role","status");d.textContent="Nouvelle version disponible — toucher pour mettre à jour";d.onclick=()=>{d.textContent="Mise à jour…";w.postMessage("skip")};$(".top").appendChild(d)};
+ navigator.serviceWorker.register("sw.js").then(r=>{const tr=w=>w&&w.addEventListener("statechange",()=>{if(w.state=="installed"&&navigator.serviceWorker.controller)upd(w)});
+  if(r.waiting&&navigator.serviceWorker.controller)upd(r.waiting);tr(r.installing);r.addEventListener("updatefound",()=>tr(r.installing));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
+ let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!rl){rl=1;location.reload()}})}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 wUI();render();setTimeout(()=>sync(false),300);
 }
 </script>

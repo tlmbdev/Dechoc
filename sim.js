@@ -4,7 +4,7 @@ window.SIM=(function(){
 const TAU=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ri=n=>Math.floor(Math.random()*n);
 const st={x:100,y:200,a:0,v:null,p:0,lab:true,meas:false,trace:false,vti:false,sub:0,pts:[],tpts:[],vtiPts:[],mode:"libre",goal:null,help:false,run:false,t0:performance.now(),q:0,zoom:false};
 let root,cv,cx,tv,tx,bodyEl,noise,W=0,H=0,TW=0,TH=0,dpr=1,traceImg=null,traceKey="";
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("udp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("udp_"+k));if(v==null)return d;if(d!=null&&(Array.isArray(d)!==Array.isArray(v)||typeof v!==typeof d))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- cycles ---------- */
@@ -176,7 +176,11 @@ function clip(g){const{s,ox,oy,pr}=g;C.beginPath();if(pr=="l"){C.rect(ox-.32*s,o
 function best(){const ez=st.easy&&!st.fixed,RD=ez?20:14,K=ez?8:4,RA=ez?95:70;let b=null,bq=0;for(const v of V){const d=Math.hypot(st.x-v.x,st.y-v.y);if(d>RD)continue;const qp=d<=K?1:1-(d-K)/(RD-K);let qa=1;if(v.a!=null){let da=Math.abs(((st.a-v.a)%360+540)%360-180);qa=cl(1-da/RA,0,1)}const q=qp*qa;if(q>bq){bq=q;b=v}}return{v:b,q:bq}}
 
 /* ---------- rendu image ---------- */
-function frame(now){if(!st.run)return;if(!document.body.contains(cv)){st.run=false;return}
+/* boucle suspendue quand une fiche recouvre le simulateur ou que l'onglet est caché (batterie) */
+const covered=()=>document.hidden||!!document.querySelector("#sheet.open");
+function wake(){if(st.sleep&&cv&&document.body.contains(cv)&&!covered()){st.sleep=false;st.run=true;requestAnimationFrame(frame)}}
+document.addEventListener("visibilitychange",wake);{const sh=document.getElementById("sheet");if(sh&&window.MutationObserver)new MutationObserver(wake).observe(sh,{attributes:true,attributeFilter:["class"]})}
+function frame(now){if(!st.run)return;if(!document.body.contains(cv)){st.run=false;return}if(covered()){st.run=false;st.sleep=true;return}
  const t=(now-st.t0)/1000,{v,q}=best();if(v!==st.v){st.v=v;st.pts=[];st.tpts=[];st.vtiPts=[];st.sub=0;if(st.fixed)st.p=st.fixed.p;else if(st.mode=="libre")st.p=0;else if(st.goal&&v&&v.id==st.goal.v)st.p=st.goal.p;else st.p=v?ri(v.pat.length):0;ui()}
  st.q=q;C=cx;C.setTransform(dpr,0,0,dpr,0,0);C.fillStyle="#000";C.fillRect(0,0,W,H);
  const pr=v?v.pr:"p",g=geo(pr);C.save();clip(g);C.fillStyle="#2a2a2a";C.fillRect(0,0,W,H);
@@ -305,7 +309,7 @@ function mount(el,opt={}){root=el;if(st.fixed&&!opt.fixed)st.lab=true;st.fixed=o
  el.querySelector("#pat").onchange=e=>{st.p=+e.target.value;st.pts=[];st.tpts=[];st.vtiPts=[];traceKey="";showAnn(null);guideUI();res()};
  if(st.fixed){const fv=V.find(x=>x.id==st.fixed.v)||V[0];st.mode="libre";st.lab=!!st.fixed.lab;st.goal=null;st.x=fv.x;st.y=fv.y;st.a=fv.a??0;st.v=null;st.trace=!!st.fixed.trace;st.meas=false;st.vti=false;st.zoom=false;st.help=false;
   ["#res","#guide","#goal",".row2","#wleg","#dir"].concat(st.fixed.lab?[]:["#ann"]).forEach(q=>{const x=el.querySelector(q);if(x)x.style.display="none"});if(!st.fixed.trace)el.querySelector(".tools").style.display="none";el.querySelector("[data-s=guide]").style.display="none";st.guide=false;el.querySelector(".sim").style.gridTemplateColumns="minmax(0,1fr)";el.querySelector(".sim").style.gridTemplateAreas='"scr" "lft"'}
- probe();ui();if(!st.run){st.run=true;requestAnimationFrame(frame)}}
+ probe();ui();st.sleep=false;if(!st.run){st.run=true;requestAnimationFrame(frame)}}
 /* aimantation des points de mesure TM aux parois (VCI) ou à la courbe de l'anneau (TAPSE) */
 function snap(p){const tr=st.v&&st.v.tr&&st.v.tr(st.p);if(!tr||tr.k!="tm")return p;const[r0,r1]=rg(tr),tt=p.x/TW*4;let c=[];
  for(const[d,w]of tr.walls(tt)){if(tr.snap=="c")c.push(d);else c.push(d-w/2,d+w/2)}

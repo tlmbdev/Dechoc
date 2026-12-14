@@ -2,7 +2,7 @@
 window.CASES=(function(){
 "use strict";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("udp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem("udp_"+k)}catch(e){}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("udp_"+k));if(v==null)return d;if(d!=null&&(Array.isArray(d)!==Array.isArray(v)||typeof v!==typeof d))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem("udp_"+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem("udp_"+k)}catch(e){}}};
 /* cas : kg poids fixé (aides calculées pour ce poids), niv niveau.
    étape : t texte, ecg id, x (dérivations droites/post), rr espacement en mm (FC = 1500/rr), echo {v,p,trace}, see rappel de lecture de l'image (affiché après réponse),
    q question, o options, a bonne réponse, fb explication, w pourquoi chaque autre option est fausse (même index que o),
