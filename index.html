@@ -44,9 +44,10 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .st{flex:none;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer}.st.on{color:var(--red)}
 .h2{font-size:13px;color:var(--mut);margin:18px 2px 8px;font-weight:600}
 .empty{color:var(--mut);padding:24px 4px;text-align:center}
+.brand small .hv{font-weight:700;color:var(--red)}
 </style>
 <header class="top">
-  <div class="brand"><h1>Le Petit <b>Déchoc</b></h1><small>par Dr Lombe · hors ligne</small><button id="thm" class="st thm" type="button" aria-label="Thème : automatique">◐</button></div>
+  <div class="brand"><h1>Le Petit <b>Déchoc</b></h1><small>par Dr Lombe · hors ligne · <b id="hv" class="hv">v14</b></small><button id="thm" class="st thm" type="button" aria-label="Thème : automatique">◐</button></div>
   <div class="srch"><input id="q" type="search" placeholder="EP, kéta, Wells, FAST…" aria-label="Rechercher" autocomplete="off"><label class="wt" id="wt"><input id="w" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" autocomplete="off" value="70" aria-label="Poids en kg"><span>kg</span></label></div>
   <div class="wmsg" id="wmsg" role="status" hidden></div>
 </header>
@@ -648,7 +649,7 @@ if(PERR.length)console.warn("PATCH non appliqués",PERR);
 /* Items EDN (relecture interne, table fiche → items R2C 2021) */
 const EDN={acr:[331],pd_acr:[331],re_choc_approche:[332],sepsis:[158,332],tr_avp:[334],choch:[334,332],tcg:[334],tc:[334],tr_brulure_grave:[334],pd_traumatisme_oeil:[335],nm_coma:[336],intox:[337],paracet:[337],nm_tox_co:[337,367],ana:[338],pd_angioedeme:[338],scast:[339],scanst:[339],avc:[340],nm_ait:[340],hsa:[341],cardio_syncope:[342],neuropsy_crise1:[342,105],nm_confusion:[343],ch_preeclampsie:[344],ch_eclampsie:[344],pd_malaise_nourrisson:[345],pd_convulsion:[346],ch_retention:[347],gastronephro_ira:[348],abces:[349],ih_dermohypo_necro:[349],ih_erysipele:[350],agit:[351],neuropsy_panique:[352],nm_suicidaire:[353],ch_occlusion:[354],hdh:[355],ch_hd_basse:[355],ch_appendicite:[356],ch_peritonite:[357],ch_pancreatite:[358],pd_detresse_resp:[359],pno:[360],entorse:[361],ch_g_platre:[365],ih_aes:[366],nm_coup_chaleur:[367],nm_hypothermie:[367],menin:[151],ih_endocardite:[152],pneumo:[154],pna:[161],ih_palu:[170],ep:[226],tvp:[226],dissec:[230],fa:[232],oap:[234],cardio_pericardite:[235],cardio_brady:[236],cardio_tachy:[237],hypog:[240],acido:[247],nm_isa:[245],hyperk:[267],hypona:[267],ih_transfusion:[329],ch_geu:[25],ch_hpp:[34],pd_maltraitance:[57],nm_sevrage_alcool:[76],nm_gbs:[97],nm_myasthenie:[98],nm_cephalee_grave:[100],neuropsy_pfp:[101],nm_vertige:[103],eme:[105],aag:[188],bpco:[209],pneumo_hemoptysie:[205],ml_certificats:[11,13],ml_agression_sexuelle:[12]};
 {const m=new Map(F.map(f=>[f.id,f]));for(const[id,it]of Object.entries(EDN)){const f=m.get(id);if(f&&!f.edn)f.edn=it}}
-const APP_V="v13 · 14/12/2026";
+const APP_V="v14 · 14/12/2026";{const e=document.getElementById("hv");if(e)e.textContent=APP_V.split(" ")[0]}
 window.__T={F,openSheet:k=>openSheet(k),PERR,APP_V};
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]=b[1].split("|").filter(x=>!/^(Règle : toute réanimation|Toute réanimation qui débute)/.test(x)).join("|")}));
 F.forEach(f=>f.b.forEach(b=>{if(/^(Appeler le senior|Gravité \/ appeler)/.test(b[0]))b[1]="Règle : toute réanimation qui débute = appel immédiat du senior ou de la réa (amines, IOT, VNI, remplissage massif, ACR, transfusion)|"+b[1]}));
