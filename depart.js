@@ -1,16 +1,17 @@
 /* Le Petit Déchoc — Départ SMUR : une fiche par motif de départ.
    a = avant d'arriver ; s = sur place, dans l'ordre ; p = à ne pas rater ; b = à dire au bilan ; o = demande / orientation
+   n = à ne pas faire, erreurs classiques
    d = doses calculées au poids (clés du tableau D de index.html) ; e = idem enfant ; r = fiches liées.
    Doses et seuils : repris des fiches sources de l'appli (r). Changer une dose ici = la changer aussi dans la fiche source. */
 const DEPART=[
-{id:"trame",c:"Bilan",t:"Bilan au régulateur : la trame",
+{id:"trame",n:"Raconter l'histoire dans l'ordre chronologique au lieu de commencer par la gravité|Dire « il est stable » sans donner les chiffres|Attendre d'avoir fini tous les gestes pour appeler",c:"Bilan",t:"Bilan au régulateur : la trame",
  a:"Appeler tôt si le patient est grave : un premier bilan court (gravité, besoin de renfort, filière), puis le bilan complet|Avoir sous les yeux : heure de début, constantes actuelles, traitements faits avec leur heure",st:"Ordre du bilan",
  s:"1. Titre : « bilan urgent, patient instable » ou « patient stable » + motif|2. Identité : sexe, âge, poids|3. Circonstances et HEURE de début (ou dernière fois vu normal)|4. Antécédents, traitements (anticoagulant ?), allergies|5. Examen : seulement ce qui est anormal ou qui change l'orientation|6. Paramètres actuels : FC, PA, FR, SpO2 (sous combien d'O2), GCS et pupilles, température, glycémie, EtCO2 si intubé|7. Gestes et traitements faits, avec l'heure, et réponse du patient|8. Hypothèse et gravité|9. Demande précise : filière, renfort, délai d'arrivée estimé",
  bt:"Traumatisé : version ATMIST",b:"A : âge, sexe, poids|T : heure de l'accident|M : mécanisme (cinétique, hauteur, éjection, incarcération)|I : lésions trouvées, de la tête aux pieds|S : signes vitaux, le pire et l'actuel|T : traitements faits, avec l'heure et la réponse",
  p:"Noyer le régulateur : la gravité et la demande se disent dans la première phrase|Donner des paramètres d'arrivée sans dire où en est le patient maintenant|Partir sans destination confirmée ni équipe receveuse prévenue",
  o:"Redonner un bilan en cas d'aggravation en route et avant l'arrivée|Transmission orale à l'équipe receveuse + feuille d'intervention",r:["s:gcs","re_transport_ventile"]},
 
-{id:"acr",c:"Cardio",t:"Arrêt cardiaque de l'adulte",
+{id:"acr",n:"Interrompre le massage pour intuber, piquer ou chercher un pouls|Hyperventiler au ballon : 10 insufflations/min une fois intubé|Choquer une asystolie ou une FV fine douteuse|Oublier de rincer après chaque adrénaline|Après RACS : laisser la FiO2 à 100 % et l'hypotension s'installer",c:"Cardio",t:"Arrêt cardiaque de l'adulte",
  a:"Faire confirmer par la régulation : massage en cours ? défibrillateur posé ? heure de l'effondrement ?|Prendre : scope-défibrillateur, sac intubation, IO, capnographe, masseur mécanique, écho",
  s:"1. Vérifier l'arrêt, massage 100-120/min, 5-6 cm, relais toutes les 2 min, électrodes|2. Choquable : choc d'au moins 150 J, reprise immédiate du massage 2 min|3. VVP, IO après 2 échecs|4. Non choquable : adrénaline 1 mg tout de suite puis toutes les 3-5 min. Choquable : adrénaline 1 mg après le 3e choc, amiodarone 300 mg après le 3e puis 150 mg après le 5e|5. Ballon-masque, puis intubation ou supraglottique avec capnographie, pause du massage < 5 s|6. Chercher les 4H/4T à chaque cycle, écho seulement pendant les pauses d'analyse|7. RACS : ECG 12 dérivations, SpO2 94-98 %, PAM > 60-65 mmHg, normocapnie, pas de fièvre (fiche re_post_acr)",
  p:"FV réfractaire après 3 chocs : électrodes en antéro-postérieur, et appeler tôt si une ECMO est envisageable selon le protocole local|Hypothermie, noyade, intoxication, grossesse : règles particulières, réanimation prolongée|EtCO2 basse isolée : ne suffit pas pour arrêter",
@@ -18,7 +19,7 @@ const DEPART=[
  o:"RACS avec sus-ST ou occlusion coronaire probable : salle de cathé directe|RACS sinon : réanimation d'un centre avec coronarographie 24 h/24|Pas de RACS : poursuite, ECMO ou arrêt, décision collégiale avec le régulateur",
  d:[["Adrénaline","ACR"],["Choc électrique","ACR choquable"],["Amiodarone","ACR choquable"],["Lidocaïne","ACR choquable"]],r:["acr","re_post_acr","io","tr_acr_trauma","ch_acr_grossesse"]},
 
-{id:"dt",c:"Cardio",t:"Douleur thoracique",
+{id:"dt",n:"Attendre la troponine devant un ST+|Donner un antithrombotique sans avoir pensé à la dissection|Se contenter d'un seul ECG normal si la douleur persiste|Donner de l'O2 à un patient qui sature à 90 % ou plus|Injecter en intramusculaire avant une fibrinolyse possible",c:"Cardio",t:"Douleur thoracique",
  a:"Demander l'heure de début exacte, anticoagulants, antécédents coronariens|Prendre : scope-défibrillateur avec ECG 12 dérivations, ampoulier, écho",
  s:"1. Scope, défibrillateur à portée, ECG 12 dérivations dans les 10 min ; inférieur : ajouter V3R-V4R ; sous-ST V1-V3 : ajouter V7-V9|2. PA aux DEUX bras, pouls, auscultation : penser dissection avant tout antithrombotique|3. VVP ; O2 seulement si SpO2 < 90 %|4. ST+ : aspirine 75-250 mg IV (ou 150-300 mg per os), appel immédiat pour la salle de cathé|5. Passage du guide prévisible < 120 min : angioplastie primaire, HNF 70-100 UI/kg ou énoxaparine 0,5 mg/kg IV|6. Sinon, et sans contre-indication : fibrinolyse dans les 10 min (ténectéplase au poids, énoxaparine, clopidogrel : fiche scast)|7. Douleur : dérivés nitrés si PAS correcte, morphine titrée|8. ECG répété si la douleur persiste",
  p:"Dissection : douleur déchirante, dorsale, asymétrie de PA, déficit neurologique : ni antithrombotique, ni fibrinolyse|Infarctus du VD : pas de nitrés ni de diurétique|Inhibiteur de la PDE5 récent (sildénafil, tadalafil) : pas de nitrés|EP : dyspnée, tachycardie, VD dilaté (fiche ep)",
@@ -26,7 +27,7 @@ const DEPART=[
  o:"ST+ : salle de cathé en admission directe, sans passer par les urgences|Fibrinolyse : transfert immédiat vers un centre avec cathé|Dissection : centre avec chirurgie cardiaque|Pas de ST+ mais très haut risque (choc, douleur réfractaire, arythmie) : cathé < 2 h, sinon USIC",
  d:[["Aspirine","SCA"],["HNF","Bolus SCA (angioplastie)"],["Énoxaparine","SCA ST+ angioplastie IV"],["Ténectéplase","SCA ST+ (selon poids)"],["Énoxaparine","Fibrinolyse < 75 ans"],["Énoxaparine","Fibrinolyse ≥ 75 ans"],["Clopidogrel","Avec fibrinolyse"]],r:["scast","scanst","dissec","ep","re_choc_cardiogenique"]},
 
-{id:"rythme",c:"Cardio",t:"Malaise, syncope, trouble du rythme",
+{id:"rythme",n:"Oublier le mode SYNCHRO pour une tachycardie avec pouls|Ralentisseur nodal sur une tachycardie à QRS larges|S'acharner à l'atropine sur un BAV à QRS larges|Traiter le tracé sans regarder le patient|Couper le scope ou perdre l'ECG de la crise",c:"Cardio",t:"Malaise, syncope, trouble du rythme",
  a:"Demander : reprise de conscience complète ? douleur ? traitement cardiaque ? pacemaker ?|Prendre : scope-défibrillateur avec stimulateur externe, ECG",
  s:"1. Scope, ECG 12 dérivations, PA, glycémie, VVP, électrodes posées si mal toléré|2. Mal toléré = choc, OAP, syncope, douleur ischémique|3. Tachycardie mal tolérée : choc électrique SYNCHRONISÉ sous sédation (QRS fins réguliers ou flutter 70-120 J, TV avec pouls 120-150 J, FA énergie maximale)|4. QRS larges réguliers bien tolérés : TV jusqu'à preuve du contraire, amiodarone 300 mg IV en 10-20 min ou choc synchronisé|5. Bradycardie mal tolérée : atropine 0,5 mg IV toutes les 3-5 min, max 3 mg|6. Échec, ou BAV à QRS larges : isoprénaline ou adrénaline à la seringue, puis entraînement externe (fiche cardio_brady)|7. Torsades : sulfate de magnésium 2 g IV lente",
  p:"Hyperkaliémie : QRS larges, bradycardie, dialysé : calcium IV (fiche hyperk)|FA pré-excitée (irrégulière, très rapide, QRS larges) : choc, aucun ralentisseur nodal|Syncope d'effort, sans prodrome ou avec souffle : cardiaque jusqu'à preuve du contraire|Hémorragie, GEU, EP, dissection derrière un « simple malaise »",
@@ -34,7 +35,7 @@ const DEPART=[
  o:"BAV de haut degré, TV, torsades, FA pré-excitée : USIC|ST+ associé : cathé|Cause toxique ou métabolique : réanimation",
  r:["cardio_tachy","cardio_brady","cardio_syncope","fa","cee","hyperk"]},
 
-{id:"dysp",c:"Respi",t:"Détresse respiratoire de l'adulte",
+{id:"dysp",n:"Allonger un patient en orthopnée|Sédater un patient agité par l'hypoxie ou l'hypercapnie|Priver d'O2 un BPCO hypoxémique par peur du CO2 : titrer à 88-92 %|S'entêter en VNI chez un patient qui s'épuise|Après intubation d'un asthmatique : ventiler vite (auto-PEP, collapsus)",c:"Respi",t:"Détresse respiratoire de l'adulte",
  a:"Demander : cardiaque, BPCO, asthme, allergie, début brutal ?|Prendre : O2, CPAP / VNI, aérosols, sac intubation, écho, nécessaire d'exsufflation",
  s:"1. Assis, scope, O2 : cible 94-98 %, mais 88-92 % si BPCO|2. Ausculter et écho : crépitants / lignes B (OAP), sibilants, silence d'un côté (PNO)|3. OAP : CPAP 5-10 cmH2O ; PAS > 110 : isosorbide dinitrate 1-2 mg IV toutes les 5 min ; furosémide 20-40 mg IV (plus si traitement au long cours)|4. Asthme grave : salbutamol 5 mg + ipratropium 0,5 mg nébulisés sous O2, salbutamol à refaire toutes les 20 min ; corticoïde 1 mg/kg (max 80 mg) ; échec : magnésium 2 g IV en 20 min|5. BPCO : mêmes aérosols à l'AIR, VNI précoce si travail respiratoire élevé|6. PNO compressif : exsufflation immédiate, sans imagerie (fiche tr_g_exsuff)|7. ECG systématique|8. Épuisement, coma, échec de VNI : intubation (fiche isr)",
  p:"Thorax silencieux ou somnolence = arrêt imminent, pas une amélioration|Anaphylaxie : adrénaline IM d'abord|EP : poumons clairs à l'auscultation et hypoxémie|Nitrés : pas si hypotension, RA serré, infarctus du VD ou inhibiteur de la PDE5",
@@ -42,14 +43,14 @@ const DEPART=[
  o:"OAP sous VNI ou avec SCA : USIC|Asthme ou BPCO grave, VNI, intubé : réanimation|Bonne réponse : SAU",
  d:[["Isosorbide dinitrate","OAP, PAS > 110"],["Furosémide","OAP"],["Salbutamol","Nébulisation"],["Ipratropium","Nébulisation"],["Méthylprednisolone","IV"],["MgSO4","AAG / torsades"]],r:["oap","aag","bpco","pno","ep","re_vni","isr"]},
 
-{id:"obst",c:"Respi",t:"Étouffement, corps étranger",
+{id:"obst",n:"Doigt à l'aveugle dans la bouche : enfonce le corps étranger|Taper dans le dos d'un patient qui tousse efficacement|Compressions abdominales chez le nourrisson|Allonger ou faire pleurer un enfant avec une obstruction partielle",c:"Respi",t:"Étouffement, corps étranger",
  a:"Faire faire les gestes au téléphone par le régulateur, jusqu'à l'arrivée|Prendre : laryngoscope, pince de Magill, aspiration, kit de cricothyroïdotomie, sac pédiatrique si enfant",
  s:"1. Toux efficace, parle ou crie : ne rien faire de plus, encourager à tousser, O2, position libre|2. Toux inefficace, conscient : 5 tapes dans le dos, puis 5 compressions abdominales, en alternance|3. Moins de 1 an : 5 tapes puis 5 compressions THORACIQUES, jamais abdominales|4. Inconscient : RCP, laryngoscopie directe et extraction à la pince de Magill|5. Impossible d'oxygéner : cricothyroïdotomie (fiche tr_g_cricothyro)|6. Corps étranger sous-glottique : intuber et pousser dans une bronche en dernier recours",
- p:"Doigt à l'aveugle dans la bouche : enfonce le corps étranger|Épiglottite : fièvre, enfant assis qui bave : ne pas allonger, ne pas regarder la gorge|Après compressions abdominales : examen abdominal, même si tout va bien",
+ p:"Épiglottite : fièvre, enfant assis qui bave : ne pas allonger, ne pas regarder la gorge|Après compressions abdominales : examen abdominal, même si tout va bien",
  b:"Nature du corps étranger, heure, obstruction complète ou partielle|Perte de connaissance, arrêt : durée|Gestes faits, corps étranger extrait ou non|État actuel : SpO2, stridor, auscultation asymétrique",
  o:"Obstruction partielle persistante : centre avec endoscopie (ORL, pneumo), transport assis, sans agiter|Arrêt récupéré : réanimation",r:["pd_dyspnee_laryngee","pd_corps_etranger_orl","tr_g_cricothyro","acr"]},
 
-{id:"avc",c:"Neuro",t:"Déficit neurologique brutal (AVC)",
+{id:"avc",n:"Perdre du temps sur place pour des gestes non vitaux|Noter l'heure de découverte à la place de la dernière fois vu normal|Faire chuter la PA sans avis neurologique|Donner de l'aspirine avant l'imagerie|Partir sans le numéro du témoin",c:"Neuro",t:"Déficit neurologique brutal (AVC)",
  a:"Faire préciser l'heure exacte du DERNIER moment vu normal, garder le témoin joignable|Demander les anticoagulants et l'heure de la dernière prise",
  s:"1. Glycémie capillaire avant tout|2. ABC, GCS, NIHSS, PA, ECG|3. Alerte neurologue / filière AVC dès que le diagnostic est évoqué|4. 2 VVP (une au pli du coude), sérum physiologique seul|5. À jeun, O2 seulement si désaturation|6. PA : ne pas la faire chuter ; objectif < 185/110 seulement si thrombolyse envisagée, avec le neurologue|7. Pas d'aspirine ni d'héparine avant l'imagerie|8. GCS ≤ 8 ou vomissements avec coma : protéger les voies aériennes|9. Rester peu de temps sur place : le traitement est à l'hôpital",
  p:"Réveil avec déficit : l'heure retenue est celle du coucher|Dissection aortique : douleur, asymétrie de PA ou des pouls : thrombolyse contre-indiquée|Crise d'épilepsie, hypoglycémie, migraine|Coma d'emblée avec signes oculaires : penser au tronc basilaire",
@@ -57,7 +58,7 @@ const DEPART=[
  o:"Déficit < 24 h : unité neurovasculaire, choisie avec le neurologue (thrombectomie possible jusqu'à 24 h selon l'imagerie)|Coma ou détresse : UNV avec réanimation et neurochirurgie",
  r:["avc","nm_avc_hemorragique","hsa","hypog"]},
 
-{id:"coma",c:"Neuro",t:"Trouble de conscience, coma",
+{id:"coma",n:"Oublier la glycémie|Attribuer le coma à l'alcool|Sédater ou curariser sans avoir noté GCS, pupilles et déficit|Naloxone en bolus massif : sevrage brutal, vomissements, agitation",c:"Neuro",t:"Trouble de conscience, coma",
  a:"Demander : diabète, épilepsie, chute, toxiques, fièvre, chauffage au gaz ?|Prendre : glucose, naloxone, sac intubation, détecteur de CO",
  s:"1. Sécurité : détecteur de CO, seringues, boîtes de médicaments|2. ABC, PLS si pas de protection des voies aériennes, O2|3. Glycémie : G30 % 30-50 mL IV si hypoglycémie ; sans VVP : glucagon 1 mg IM|4. GCS, pupilles, déficit, raideur de nuque, purpura, trace de coup ou de piqûre, morsure de langue|5. Température, ECG (QRS, QT)|6. Myosis + bradypnée : ventiler, puis naloxone 0,04 mg IV toutes les 60 s jusqu'à une bonne FR|7. Terrain alcoolique ou dénutri : thiamine IV avec le glucose|8. Intubation si voies aériennes non protégées et cause non réversible tout de suite",
  p:"Plusieurs malades au même endroit = CO|Purpura fébrile : ceftriaxone immédiate (fiche ih_purpura)|Flumazénil : pas si épilepsie ou tricycliques|Chute ou anticoagulant : hématome intracrânien|État de mal non convulsif si pas de réveil après une crise",
@@ -65,7 +66,7 @@ const DEPART=[
  o:"Signe focal, anisocorie, début brutal : scanner et neurochirurgie|Toxique, métabolique, infectieux, intubé : réanimation|Hypoglycémie corrigée, cause claire : discuter avec le régulateur ; sulfamide = hospitalisation",
  d:[["G30 %","Hypoglycémie"],["Glucagon","Hypoglycémie sans VVP"],["Naloxone","Opioïdes"]],r:["nm_coma","hypog","intox","nm_tox_opioides","nm_tox_co","isr","s:gcs"]},
 
-{id:"eme",c:"Neuro",t:"Convulsions de l'adulte",
+{id:"eme",n:"Sous-doser la benzodiazépine, ou en injecter une 3e dose|Attendre pour lancer la 2e ligne|Mettre quelque chose dans la bouche|Curariser puis croire que la crise est terminée|Oublier la glycémie",c:"Neuro",t:"Convulsions de l'adulte",
  a:"Demander l'heure de début de la crise, épilepsie connue, grossesse, alcool, traumatisme|Préparer clonazépam et midazolam avant d'entrer",
  s:"1. Noter l'heure ; PLS, O2, aspiration, scope, glycémie, VVP|2. Crise ≥ 5 min : clonazépam 1 mg IV lent, ou midazolam 10 mg IM sans VVP (5 mg si < 40 kg)|3. Toujours en crise 5 min après : même dose, une seule fois|4. Toujours en crise 5 min après : lévétiracétam 60 mg/kg IV en 10 min (max 4 500 mg), ou autre 2e ligne (fiche eme)|5. Échec de la 2e ligne : intubation et anesthésie générale|6. Chercher la cause : glycémie, fièvre, toxique, sevrage, traumatisme, AVC|7. Grossesse > 20 SA ou post-partum : éclampsie, sulfate de magnésium 4 g IV en 20 min",
  p:"Crise terminée à l'arrivée : ne pas injecter de benzodiazépine|Pas de réveil dans les 20-30 min : état de mal non convulsif|Valproate : à éviter chez la femme en âge de procréer|Luxation postérieure d'épaule, traumatisme crânien de la chute",
@@ -73,7 +74,7 @@ const DEPART=[
  o:"2e ligne, pas de réveil ou intubé : réanimation, avec EEG et imagerie|Épileptique connu, réveil complet après la 1re ligne : SAU|Éclampsie : maternité avec réanimation adulte",
  d:[["Clonazépam","EME"],["Midazolam IM","EME"],["Lévétiracétam","EME 2e ligne"],["Valproate","EME 2e ligne"],["Fosphénytoïne","EME 2e ligne"],["Phénobarbital","EME 2e ligne"]],r:["eme","ch_eclampsie","nm_sevrage_alcool","isr"]},
 
-{id:"agit",c:"Neuro",t:"Agitation, patient dangereux",
+{id:"agit",n:"Entrer seul ou se laisser bloquer la sortie|Sédater puis transporter sans scope ni SpO2|Associer plusieurs sédatifs d'emblée|Conclure « psychiatrique » sans glycémie, SpO2 ni température",c:"Neuro",t:"Agitation, patient dangereux",
  a:"Demander les forces de l'ordre AVANT d'entrer si arme ou violence|Repérer la sortie, ne jamais entrer seul",
  s:"1. Sécurité de l'équipe, issue libre, objets dangereux écartés|2. Une seule personne parle, calmement, propose des choix simples|3. Éliminer l'organique : glycémie, SpO2, température, toxiques, traumatisme crânien, douleur|4. Traitement oral d'abord : diazépam 10 mg PO (sans cause identifiée), olanzapine 10 mg PO (psychotique)|5. Refus et danger : loxapine 50 mg IM, contention à 5 avec sédation|6. Après sédation : scope, SpO2, FR, PA, position, surveillance continue",
  p:"Hypoglycémie, hypoxie, sepsis, sevrage : une agitation organique ne se sédate pas seulement|Agitation avec hyperthermie : toxique ou syndrome malin, risque d'arrêt|Jamais de contention sur le ventre",
@@ -81,7 +82,7 @@ const DEPART=[
  o:"Cause organique ou sédation importante : SAU ou réanimation|Psychiatrique : SAU avec avis psychiatrique, même en soins sans consentement",
  d:[["Diazépam","Agitation sans cause, sans violence"],["Olanzapine","Agitation psychotique"],["Loxapine","Agitation psychotique / violence"]],r:["agit","nm_soins_sans_consentement","nm_suicidaire","nm_tox_recreatif"]},
 
-{id:"ana",c:"Choc",t:"Réaction allergique grave, anaphylaxie",
+{id:"ana",n:"Commencer par les corticoïdes ou les antihistaminiques|Adrénaline sous-cutanée, ou IV directe à dose d'arrêt (1 mg) chez un patient qui a un pouls|Retarder l'adrénaline parce que la PA est encore normale|Laisser sur place un patient qui va mieux",c:"Choc",t:"Réaction allergique grave, anaphylaxie",
  a:"Faire injecter le stylo d'adrénaline par le patient ou l'entourage, l'allonger jambes surélevées|Prendre : adrénaline, aérosols, sac intubation, kit de cricothyroïdotomie",
  s:"1. Retirer l'allergène ; allongé jambes surélevées, ou assis si détresse respiratoire|2. Adrénaline IM 0,01 mg/kg (max 0,5 mg), face antérolatérale de cuisse, tout de suite|3. O2, scope, VVP ; remplissage 20 mL/kg, dont 5-10 mL/kg dans les 5 premières minutes|4. Pas d'amélioration à 5 min : 2e dose IM|5. Réfractaire après 2 IM : adrénaline IV sous scope, bolus de 50 µg, puis seringue|6. Bronchospasme : salbutamol nébulisé. Stridor : intubation précoce par le plus expérimenté|7. Corticoïdes et antihistaminiques : après, jamais à la place|8. Sous bêtabloquant et réfractaire : glucagon 1-2 mg IV lente",
  p:"Absence d'urticaire : n'élimine pas l'anaphylaxie|Lever ou asseoir brutalement un patient en choc : risque d'arrêt|Œdème sans urticaire sous IEC : bradykinique, l'adrénaline marche mal (fiche pd_angioedeme)",
@@ -89,7 +90,7 @@ const DEPART=[
  o:"Réfractaire, adrénaline à la seringue, intubé : réanimation|Résolu : SAU, surveillance au moins 6 h",
  d:[["Adrénaline IM","Anaphylaxie, cuisse"],["Adrénaline IV bolus","Réfractaire, sous scope"],["Adrénaline IVSE","Choc réfractaire"],["Remplissage","Cristalloïdes"],["Glucagon","Sous bêtabloquant, réfractaire"]],e:["ana"],r:["ana","re_choc_anaphylactique","pd_angioedeme"]},
 
-{id:"sepsis",c:"Choc",t:"Fièvre mal tolérée, choc septique, purpura",
+{id:"sepsis",n:"Attendre les hémocultures ou l'hôpital devant un purpura fulminans|Remplir sans réévaluer|Attendre une voie centrale pour la noradrénaline|Induire un patient en choc avec une dose pleine d'hypnotique",c:"Choc",t:"Fièvre mal tolérée, choc septique, purpura",
  a:"Demander : taches sur la peau ? splénectomie, chimiothérapie ? depuis quand ?|Masques chirurgicaux si suspicion de méningocoque|Préparer ceftriaxone et noradrénaline",
  s:"1. Déshabiller : purpura, marbrures, porte d'entrée|2. Purpura fébrile avec au moins un élément nécrotique ou ecchymotique : ceftriaxone tout de suite, IV sinon IM : adulte 1 g, enfant 50 mg/kg (max 1 g)|3. O2, scope, 2 VVP ou IO, lactate et glycémie si disponibles|4. Remplissage par bolus réévalués, objectif 30 mL/kg dans les 3 h|5. PAM < 65 mmHg malgré le remplissage : noradrénaline sur bonne VVP, sans attendre|6. Choc sans purpura : antibiotique dans l'heure, à décider avec le régulateur selon le foyer et le délai de transport ; hémocultures avant si possible, sans retarder|7. Intubation : patient en choc, noradrénaline branchée avant l'induction",
  p:"Purpura fulminans : aucune raison d'attendre, ni prélèvement ni VVP|Sujet âgé : confusion ou hypothermie sans fièvre|Pyélonéphrite obstructive, peau nécrosante : urgence chirurgicale",
@@ -97,7 +98,7 @@ const DEPART=[
  o:"Choc : réanimation directe|Purpura fulminans : réanimation (adulte ou pédiatrique), signalement immédiat à l'ARS|Foyer chirurgical : centre avec bloc et radiologie interventionnelle",
  d:[["Remplissage","Sepsis, 3 h"],["Noradrénaline","PSE, dose de départ"]],e:["sepsis","menin"],r:["ih_purpura","sepsis","re_choc_septique","re_amines","pd_choc_septique"]},
 
-{id:"hemo",c:"Choc",t:"Hémorragie non traumatique (digestive, anévrisme, GEU)",
+{id:"hemo",n:"Remplir pour normaliser la PA|Rester sur place pour stabiliser|Conclure à une colique néphrétique chez un homme de plus de 50 ans sans regarder l'aorte|Oublier de demander les anticoagulants",c:"Choc",t:"Hémorragie non traumatique (digestive, anévrisme, GEU)",
  a:"Demander : anticoagulant, cirrhose, anévrisme connu, grossesse possible|Prendre : écho, réchauffeur de solutés, noradrénaline",
  s:"1. 2 VVP de gros calibre, scope, O2, couverture|2. Écho : aorte abdominale > 3 cm, épanchement intra-abdominal, VCI|3. Remplissage minimal : maintenir conscience et perfusion, pas une PA normale|4. Noradrénaline si hypotension persistante|5. Cirrhose ou suspicion de varices : terlipressine 2 mg IV (ou somatostatine, octréotide)|6. Anticoagulant : préparer l'antagonisation avec le centre receveur (fiche ih_hemorragie_aco)|7. Hématémèse avec coma : intubation, estomac plein, aspiration forte|8. Partir vite : l'hémostase est à l'hôpital",
  p:"Homme > 50 ans, douleur lombaire ou abdominale + malaise = anévrisme rompu, pas une colique néphrétique|Femme en âge de procréer, douleur pelvienne + malaise = GEU|Bêtabloquant : pas de tachycardie malgré le choc|Induction anesthésique : l'éviter avant le bloc dans l'anévrisme rompu",
@@ -105,7 +106,7 @@ const DEPART=[
  o:"Anévrisme rompu : bloc ou salle hybride avec chirurgie vasculaire, en direct|GEU instable : bloc gynécologique|Hémorragie digestive : réanimation avec endoscopie disponible",
  d:[["Noradrénaline","PSE, dose de départ"],["Terlipressine","HDH cirrhose / varices"],["Somatostatine","HDH cirrhose / varices"],["Octréotide","HDH cirrhose / varices"]],r:["hdh","ch_aaa_rompu","ch_geu","ih_hemorragie_aco","pneumo_hemoptysie"]},
 
-{id:"avp",c:"Trauma",t:"Accident de la route, polytraumatisé",
+{id:"avp",n:"S'attarder sur place chez un patient instable|Remplir largement au cristalloïde froid|Retirer ou desserrer un garrot pour vérifier chez un patient en choc|Mobiliser le bassin à répétition|Acide tranexamique après 3 h",c:"Trauma",t:"Accident de la route, polytraumatisé",
  a:"Demander : nombre de victimes, incarcéré, éjecté, décédé sur les lieux, feu|Prévoir tôt : 2e SMUR, hélicoptère, désincarcération|Prendre : kit hémorragie (garrots, ceinture), sac intubation, écho, couvertures",
  s:"1. Sécurité, nombre de victimes, message d'ambiance, triage si plusieurs|2. M : hémorragie visible : compression, pansement compressif, garrot (noter l'heure) ; ceinture pelvienne si doute|3. A : voies aériennes, tête dans l'axe|4. R : PNO compressif : exsufflation ou thoracostomie au doigt|5. C : 2 VVP ou IO ; acide tranexamique 1 g IV en 10 min, avant 3 h|6. PAS 80-90 mmHg sans TC grave ; TC grave : PAM ≥ 80 mmHg ; noradrénaline si PAS < 80 malgré le remplissage|7. H : GCS, pupilles, motricité des 4 membres ; réchauffer|8. eFAST pendant le conditionnement, sans retarder|9. Intubation si GCS ≤ 8 ou détresse ; morphine titrée, kétamine|10. E : évacuation rapide, trauma center prévenu tôt",
  p:"Instable : chaque minute sur place doit servir à un geste vital|Intuber un patient vide ou avec un PNO non drainé : risque d'arrêt|Femme enceinte : décubitus latéral gauche|Oublier le dos, l'hypothermie, l'heure du garrot",
@@ -113,15 +114,15 @@ const DEPART=[
  o:"Trauma center de niveau 1 en direct (déchoc, radiologie interventionnelle, bloc)|TC associé : niveau 1 avec neurochirurgie|Arrêt imminent non contrôlable : centre le plus proche capable d'hémostase, avec le régulateur",
  d:[["Acide tranexamique","Trauma < 3 h"],["Noradrénaline","PSE, dose de départ"],["Kétamine","Induction"],["Rocuronium","Curarisation ISR"]],r:["tr_avp","choch","tr_thorax","tr_abdo_bassin","tr_g_exsuff","tr_g_garrot","tr_g_ceinture","ch_trauma_grossesse","fast"]},
 
-{id:"tc",c:"Trauma",t:"Traumatisme crânien grave",
+{id:"tc",n:"Tolérer une PAS < 110 mmHg|Laisser l'EtCO2 filer, trop haute ou trop basse|Intuber sans noradrénaline prête|Laisser le patient à plat sans raison|Expliquer un choc par le seul TC",c:"Trauma",t:"Traumatisme crânien grave",
  a:"Demander : anticoagulant, perte de connaissance, état avant la chute|Prendre : sac intubation, capnographe, noradrénaline, osmothérapie",
  s:"1. GCS, pupilles, déficit, glycémie, AVANT toute sédation|2. Rachis cervical dans l'axe|3. GCS ≤ 8 : intubation en séquence rapide, noradrénaline prête|4. Objectifs : PAS > 110 mmHg, SpO2 ≥ 90 % sans exception, EtCO2 30-35 mmHg, normothermie|5. Tête à 30° dans l'axe, rien qui serre le cou|6. Mydriase ou aggravation : mannitol 20 % 0,25-1 g/kg en 20 min, ou salé hypertonique selon protocole|7. Convulsion : traiter (fiche eme)|8. Chercher une hémorragie ailleurs : un TC isolé ne donne pas un choc",
- p:"Une seule hypotension ou désaturation aggrave le pronostic|Hyperventiler sans signe d'engagement|Collier trop serré : gêne le retour veineux|Alcool : ne jamais lui attribuer le coma",
+ p:"Une seule hypotension ou désaturation aggrave le pronostic|Collier trop serré : gêne le retour veineux",
  b:"Heure et mécanisme|GCS détaillé et pupilles : initial, avant intubation, actuel|Intervalle libre, aggravation, convulsion|PAS la plus basse, épisode de désaturation|EtCO2, sédation, osmothérapie (dose, heure)|Anticoagulant ou antiagrégant : lequel, dernière prise|Lésions associées",
  o:"Centre avec neurochirurgie 24 h/24 (trauma center de niveau 1), même si le trajet est plus long|Mydriase : neurochirurgien prévenu avant l'arrivée",
  d:[["Kétamine","Induction"],["Rocuronium","Curarisation ISR"],["Mannitol 20 %","TC grave, engagement"],["Noradrénaline","PSE, dose de départ"]],r:["tcg","isr","tr_g_immobilisation","ih_hemorragie_aco","s:gcs"]},
 
-{id:"plaie",c:"Trauma",t:"Plaie par arme blanche ou par balle",
+{id:"plaie",n:"Retirer l'objet planté|Explorer la plaie avec le doigt ou un instrument|S'arrêter à la première plaie trouvée|Pansement thoracique totalement étanche sans surveillance : PNO compressif|Multiplier les tentatives de VVP avant de partir",c:"Trauma",t:"Plaie par arme blanche ou par balle",
  a:"Entrer seulement quand les forces de l'ordre ont sécurisé|Prendre : kit hémorragie, pansements thoraciques, matériel de thoracostomie, écho",
  s:"1. Déshabiller, compter TOUTES les plaies : dos, aisselles, périnée, plis|2. Hémorragie de membre : garrot, heure ; plaie jonctionnelle : tassement et compression|3. Thorax : plaie soufflante = pansement à valve ou 3 côtés ; PNO compressif = exsufflation ou thoracostomie|4. Écho : épanchement péricardique, plèvre, abdomen|5. 2 VVP en route si possible, acide tranexamique 1 g, PAS 80-90 mmHg|6. Ne pas retirer un objet planté|7. Départ rapide vers la chirurgie : très peu de gestes sur place|8. Arrêt sur plaie thoracique : HOTT et thoracotomie selon compétence et protocole (fiche tr_acr_trauma)",
  p:"Plaie entre les mamelons ou épigastrique : cœur jusqu'à preuve du contraire|Tamponnade : hypotension, jugulaires pleines : chirurgie, pas de perte de temps|Vêtements et projectiles : à garder pour l'enquête",
@@ -129,7 +130,7 @@ const DEPART=[
  o:"Thorax ou cou : centre avec chirurgie cardiothoracique et vasculaire, en direct|Abdomen instable : bloc direct|Arrêt < 15 min sur plaie thoracique : le dire tout de suite, thoracotomie à discuter",
  d:[["Acide tranexamique","Trauma < 3 h"],["Noradrénaline","PSE, dose de départ"]],r:["tr_thorax","tr_g_pansement","tr_g_garrot","tr_acr_trauma","tr_g_pericardio","choch"]},
 
-{id:"chute",c:"Trauma",t:"Chute de grande hauteur, traumatisme du rachis",
+{id:"chute",n:"Attribuer une hypotension à la moelle avant d'avoir cherché une hémorragie|Retarder un geste vital pour immobiliser le rachis|Corticoïdes à forte dose|Oublier de noter l'heure de l'examen neurologique",c:"Trauma",t:"Chute de grande hauteur, traumatisme du rachis",
  a:"Demander : hauteur, sol, position, volontaire ou non|Prendre : matelas coquille, brancard cuillère, ceinture pelvienne, sac intubation",
  s:"1. Sécurité, maintien manuel de la tête dans l'axe|2. Même ordre que le polytraumatisé : hémorragie, voies aériennes, respiration, circulation, neurologique|3. Ceinture pelvienne si douleur ou choc|4. Motricité et sensibilité des 4 membres, tonus anal ou priapisme, niveau noté avec l'heure|5. Choc : hémorragique d'abord (acide tranexamique 1 g IV en 10 min), neurogénique ensuite (bradycardie, peau chaude)|6. Choc neurogénique : remplissage prudent, noradrénaline, atropine si bradycardie mal tolérée|7. Relevage au brancard cuillère, matelas à dépression|8. Antalgie : morphine titrée, kétamine 0,15-0,3 mg/kg IV lente",
  p:"Calcanéum fracturé : chercher le rachis et le bassin|Tétraplégie haute : respiration diaphragmatique, arrêt respiratoire possible|Collier : seulement si le maintien manuel est impossible, à réévaluer",
@@ -137,7 +138,7 @@ const DEPART=[
  o:"Instable ou plusieurs lésions : trauma center de niveau 1|Déficit médullaire : centre avec chirurgie du rachis 24 h/24",
  d:[["Acide tranexamique","Trauma < 3 h"],["Noradrénaline","PSE, dose de départ"]],r:["tr_rachis","tr_avp","tr_abdo_bassin","tr_g_immobilisation","tr_g_ceinture"]},
 
-{id:"membre",c:"Trauma",t:"Amputation, membre écrasé, ensevelissement",
+{id:"membre",n:"Segment amputé posé directement sur la glace ou dans l'eau|Libérer un membre écrasé sans VVP, sans scope et sans remplissage|Garrot sans heure notée|Garrot trop peu serré : il aggrave le saignement",c:"Trauma",t:"Amputation, membre écrasé, ensevelissement",
  a:"Demander : durée de compression, incarcération, accès au patient|Prendre : garrots, calcium, solutés, kétamine|2e équipe et désincarcération si besoin",
  s:"1. Hémorragie : compression, sinon garrot, heure notée sur le patient|2. Antalgie avant toute mobilisation : morphine titrée, kétamine|3. Écrasement : VVP et remplissage au sérum salé (environ 1 L/h) AVANT de dégager|4. Scope pendant le dégagement ; QRS larges : calcium IV (fiche hyperk)|5. Fracture ouverte : photo, lavage, pansement stérile, réaligner, immobiliser, pouls avant et après ; antibiotique < 3 h (fiche tr_membres)|6. Amputation : segment dans une compresse et un sac étanche, posé sur du froid, sans contact direct avec la glace|7. Garrot : réévaluer, convertir si possible avant 2 h",
  p:"Dégager un membre écrasé sans remplissage : hyperkaliémie et arrêt|Solutés contenant du potassium : à éviter dans l'écrasement|Loges : douleur disproportionnée, membre tendu",
@@ -145,7 +146,7 @@ const DEPART=[
  o:"Amputation : centre de réimplantation (main, microchirurgie)|Écrasement : réanimation avec dialyse|Lésions associées : trauma center",
  d:[["Acide tranexamique","Trauma < 3 h"],["Chlorure de Ca 10 %","HyperK + ECG modifié"],["Gluconate de Ca 10 %","HyperK + ECG modifié"]],r:["tr_membres","tr_g_garrot","hyperk","nm_rhabdo"]},
 
-{id:"feu",c:"Environnement",t:"Incendie, brûlé, fumées, CO",
+{id:"feu",n:"Se fier à la SpO2|Refroidir longtemps une grande surface brûlée|Compter le 1er degré dans la surface|Attendre le stridor pour intuber une brûlure profonde du visage|Laisser quelqu'un retourner dans le logement",c:"Environnement",t:"Incendie, brûlé, fumées, CO",
  a:"Accès seulement après accord des pompiers, détecteur de CO allumé|Demander : espace clos, explosion, nombre de victimes|Prendre : hydroxocobalamine, sac intubation, Ringer lactate, couvertures",
  s:"1. Sortir de l'atmosphère toxique, O2 au masque haute concentration, quelle que soit la SpO2|2. Coma, choc ou arrêt après des fumées en espace clos : hydroxocobalamine 5 g IV en 15 min (enfant 70 mg/kg)|3. Retirer vêtements et bijoux non collés, refroidir la brûlure récente, réchauffer le patient|4. Suies, voix rauque, stridor, brûlure profonde du visage ou du cou : intubation précoce, sonde de gros calibre|5. Surface brûlée (paume et doigts du patient = 1 %), sans compter le 1er degré|6. Plus de 20 % : Ringer lactate 20 mL/kg la 1re heure|7. Antalgie : morphine titrée, kétamine|8. Chercher un traumatisme associé : explosion, défenestration|9. CO : interroger et examiner tout l'entourage",
  p:"SpO2 faussement normale avec le CO|Prélever le sang (HbCO, lactate, toxiques) avant l'hydroxocobalamine si cela ne retarde pas : elle colore le sang et fausse les dosages|Un brûlé en choc précoce : chercher une hémorragie ou les cyanures|Hypothermie du brûlé refroidi trop longtemps",
@@ -153,7 +154,7 @@ const DEPART=[
  o:"Brûlé grave : centre de traitement des brûlés, par la régulation|Traumatisme grave associé : trauma center d'abord|CO avec perte de connaissance, coma, signe neurologique ou grossesse : avis centre hyperbare",
  d:[["Hydroxocobalamine","Intoxication aux cyanures (fumées)"]],e:["nm_tox_cyanure"],r:["tr_brulure_grave","nm_tox_co","nm_tox_cyanure","isr"]},
 
-{id:"intox",c:"Tox",t:"Intoxication médicamenteuse, overdose",
+{id:"intox",n:"Croire la quantité annoncée sans compter les boîtes|Faire vomir, ou donner du charbon à un patient somnolent|Réveiller complètement un usager d'opioïdes : viser la respiration|Oublier de refaire l'ECG|Laisser partir le patient après naloxone",c:"Tox",t:"Intoxication médicamenteuse, overdose",
  a:"Faire garder toutes les boîtes, ordonnances et seringues|Prendre : naloxone, bicarbonate 8,4 %, sac intubation, scope avec ECG",
  s:"1. Sécurité, ABC, GCS, pupilles, glycémie, température|2. ECG tout de suite : QRS, QT, rythme|3. Myosis + bradypnée : ventiler, naloxone 0,04 mg IV toutes les 60 s ; sans VVP : 0,4 mg IM ou forme nasale|4. QRS ≥ 120 ms : bicarbonate de sodium 8,4 % 1-2 mL/kg IV, à répéter selon l'ECG|5. Hypotension : remplissage, amines ; bêtabloquant ou inhibiteur calcique : fiche nm_tox_bb_icc|6. Convulsion : benzodiazépine|7. Voies aériennes non protégées : intubation ; tricycliques : bicarbonate avant|8. Charbon seulement si < 1 h et voies aériennes protégées|9. Appeler le centre antipoison si produit grave ou inconnu",
  p:"Patient encore bien après tricycliques, chloroquine, colchicine, cardiotropes : peut s'effondrer en quelques heures|Paracétamol : toujours y penser, asymptomatique au début|Naloxone : effet plus court que l'opioïde, réendormissement|Flumazénil : pas si tricycliques, QRS large ou épilepsie",
@@ -161,7 +162,7 @@ const DEPART=[
  o:"Cardiotrope, QRS large, coma, convulsion, intubé : réanimation (ECMO accessible si cardiotrope grave)|Sinon SAU avec scope, puis avis psychiatrique systématique|Refus de transport : risque suicidaire à évaluer avec le régulateur, ne pas laisser seul",
  d:[["Naloxone","Opioïdes"],["Bicarbonate 8,4 %","QRS ≥ 120 ms (stabilisant de membrane)"],["Flumazénil","Benzodiazépines"]],r:["intox","nm_tox_opioides","nm_tox_tricycliques","nm_tox_bb_icc","paracet","nm_suicidaire"]},
 
-{id:"noy",c:"Environnement",t:"Noyade",
+{id:"noy",n:"Commencer par le massage seul : les insufflations d'abord|Compressions abdominales pour évacuer l'eau|Laisser sur place un patient qui tousse encore",c:"Environnement",t:"Noyade",
  a:"Demander : durée d'immersion, température de l'eau, massage en cours|Prendre : CPAP, sac intubation, couvertures, thermomètre central",
  s:"1. Sécurité des sauveteurs, sortie de l'eau à l'horizontale si possible|2. Arrêt : 5 insufflations d'abord, puis RCP avec O2 100 % ; sécher le thorax avant les électrodes|3. Détresse respiratoire, conscient : O2 fort débit, CPAP, PEP 5 cmH2O puis paliers de 2-3|4. Échec ou coma : intubation, volume courant 6 mL/kg|5. Température centrale, retirer les vêtements mouillés, réchauffer|6. Chercher la cause : malaise, SCA, épilepsie, alcool, plongeon (rachis cervical), plongée (accident de décompression)|7. Glycémie, ECG",
  p:"Hypothermie et arrêt : réanimation prolongée, pas de décès avant réchauffement|Patient qui va bien mais tousse ou désature : aggravation secondaire possible|Pas de manœuvre pour « vider l'eau » des poumons",
@@ -169,7 +170,7 @@ const DEPART=[
  o:"Examen anormal, hypoxémie ou perte de connaissance : réanimation|Hypothermie < 30 °C ou arrêt hypothermique : centre ECMO|Tous les autres : SAU pour surveillance",
  r:["nm_noyade","acr","nm_hypothermie","re_vni","tr_rachis"]},
 
-{id:"pend",c:"Environnement",t:"Pendaison, strangulation",
+{id:"pend",n:"Couper le nœud ou jeter le lien|Conclure trop vite au décès sans avoir vérifié l'arrêt et les signes de mort|Laisser à domicile un patient réveillé|Oublier les toxiques associés",c:"Environnement",t:"Pendaison, strangulation",
  a:"Demander : décroché ? massage en cours ? heure de la dernière fois vu|Prendre : sac intubation avec petites sondes, capnographe, kit de cricothyroïdotomie|Forces de l'ordre",
  s:"1. Dégager en soutenant le corps, couper le lien à distance du nœud et le conserver|2. Arrêt : RCP standard, oxygénation prioritaire (arrêt hypoxique)|3. Restriction des mouvements du rachis cervical, surtout si chute|4. O2, scope, glycémie, GCS, pupilles|5. Coma ou détresse : intubation, œdème laryngé possible, opérateur le plus expérimenté|6. Après : SpO2 94-98 %, normocapnie, PAM correcte, pas de fièvre, traiter les convulsions|7. Chercher une intoxication associée",
  p:"Voix rauque, stridor, emphysème du cou : lésion laryngée, aggravation retardée|Patient conscient et asymptomatique : transport obligatoire (lésion carotidienne ou laryngée)|Prendre en charge les témoins et la famille",
@@ -177,28 +178,28 @@ const DEPART=[
  o:"Coma ou RACS : réanimation|Conscient : SAU avec imagerie du cou et avis psychiatrique|Décès évident : ne rien déplacer, forces de l'ordre",
  r:["acr","re_post_acr","re_iot_difficile","nm_suicidaire","tr_rachis"]},
 
-{id:"froid",c:"Environnement",t:"Hypothermie",
+{id:"froid",n:"Frictionner ou faire marcher le patient|Réinjecter de l'adrénaline comme à température normale|Se fier au thermomètre tympanique|Arrêter la RCP trop tôt",c:"Environnement",t:"Hypothermie",
  a:"Demander : durée d'exposition, conscience, massage en cours|Prendre : thermomètre central, couvertures, solutés réchauffés, masseur mécanique",
  s:"1. Mobiliser doucement, à l'horizontale ; retirer le mouillé, isoler, couvrir|2. Température centrale, scope, ECG, glycémie|3. Chercher les signes de vie pendant 1 minute, écho si disponible|4. Vivant : réchauffement externe, solutés à 38-42 °C, O2|5. Arrêt < 30 °C : 3 chocs maximum, puis différer chocs, adrénaline et amiodarone jusqu'à 30 °C|6. Arrêt entre 30 et 35 °C : adrénaline 1 mg toutes les 6-10 min|7. RCP continue, masseur mécanique ; intermittente si < 28 °C et évacuation impossible autrement|8. Appeler le centre ECMO dès le lieu",
  p:"Pas de décès déclaré tant qu'il n'est pas réchauffé, sauf lésion évidemment mortelle|Mobilisation brutale : FV|Hypoglycémie, intoxication, traumatisme associés",
  b:"Température centrale et site de mesure|Durée et type d'exposition (air, eau, avalanche)|Conscience, FC, PAS, rythme|Arrêt : devant témoin, asphyxie avant le froid ou non, durée de RCP (score HOPE)|Kaliémie si disponible|Toxiques, traumatisme",
  o:"Arrêt, T < 30 °C, PAS < 90, FC < 45 ou arythmie ventriculaire : centre ECMO en direct|Conscient et stable : SAU",r:["nm_hypothermie","tr_hypothermie","acr"]},
 
-{id:"chaud",c:"Environnement",t:"Coup de chaleur",
+{id:"chaud",n:"Transporter avant de refroidir|Attendre le bilan pour refroidir|Paracétamol, aspirine ou dantrolène à la place du refroidissement|Continuer l'immersion sous 39 °C",c:"Environnement",t:"Coup de chaleur",
  a:"Faire commencer le refroidissement avant votre arrivée : ombre, déshabiller, mouiller, ventiler|Prendre : eau froide, glace, thermomètre central, midazolam",
  s:"1. Température centrale et conscience : > 40 °C + trouble neurologique = coup de chaleur|2. Refroidir SUR PLACE avant de transporter : immersion en eau froide si possible|3. Sinon : eau pulvérisée + ventilation forte, glace en complément|4. Objectif < 39 °C en 30 min, arrêter l'immersion vers 39 °C|5. Glycémie, ECG, NaCl 0,9 % 1-2 L la 1re heure selon tolérance|6. Frissons ou convulsions : benzodiazépine|7. Coma : intubation, sans succinylcholine si rhabdomyolyse suspectée (hyperkaliémie)",
  p:"Paracétamol et aspirine : inutiles et toxiques ici|Hyponatrémie du coureur : confusion sans forte fièvre|Infection, toxique, syndrome malin : à chercher après avoir refroidi",
  b:"Température à la prise en charge et actuelle, heure de début du refroidissement|Effort ou canicule|GCS, convulsion|PA, FC, ECG, glycémie|Volume reçu|Traitements : neuroleptique, diurétique, stupéfiants",
  o:"Réanimation (foie, rein, coagulation)|Refroidissement poursuivi pendant le transport",r:["nm_coup_chaleur","nm_rhabdo","nm_syndrome_malin"]},
 
-{id:"elec",c:"Environnement",t:"Électrisation, foudre",
+{id:"elec",n:"Toucher la victime avant la coupure confirmée|Rassurer sur une petite brûlure cutanée|Oublier l'ECG",c:"Environnement",t:"Électrisation, foudre",
  a:"Couper le courant AVANT d'approcher (haute tension : confirmation du gestionnaire de réseau)|Demander : tension, chute, perte de connaissance",
  s:"1. Sécurité électrique confirmée|2. Arrêt : RCP standard, prolongée ; foudre : traiter en premier les victimes en arrêt|3. Scope, ECG 12 dérivations|4. Point d'entrée et de sortie, trajet ; pouls et tension des loges|5. Rachis si chute ou projection|6. Haute tension ou brûlure profonde : VVP, cristalloïdes pour une diurèse abondante|7. Antalgie",
  p:"Brûlure cutanée petite, lésions musculaires profondes majeures|Hyperkaliémie et rhabdomyolyse|Grossesse : avis obstétrical même si la mère va bien",
  b:"Tension (domestique < 1 000 V ou haute tension), durée, trajet (main-main, main-pied)|Perte de connaissance, arrêt, rythme|ECG|Brûlures, déficit, pouls|Chute associée|Grossesse",
  o:"Haute tension, brûlure significative : centre de brûlés|Arythmie, arrêt, perte de connaissance : réanimation ou USIC|Domestique, ECG normal, asymptomatique : SAU",r:["nm_electrisation","tr_brulure_grave","nm_rhabdo","acr"]},
 
-{id:"acc",c:"Obstétrique",t:"Accouchement inopiné",
+{id:"acc",n:"Tirer sur la tête ou sur le cordon|Partir alors que la tête est visible|Oublier l'ocytocine|Laisser le bébé mouillé|Aspirer systématiquement un bébé qui va bien|Masser le nouveau-né avant une ventilation efficace",c:"Obstétrique",t:"Accouchement inopiné",
  a:"Demander : terme, nombre de fœtus, parité, présentation, poche rompue (couleur), envie de pousser|Faire chauffer la pièce et des linges|Prendre : kit accouchement, réanimation néonatale, ocytocine ; SMUR pédiatrique si prématuré, jumeaux ou siège",
  s:"1. Imminent (tête visible, envie de pousser) : on accouche sur place ; sinon transport en décubitus latéral gauche|2. VVP, constantes, préparer DEUX prises en charge|3. Accompagner la tête sans tirer, vérifier le cordon, laisser venir les épaules|4. Heure de naissance ; sécher, couvrir, bonnet, peau à peau|5. Ocytocine 5-10 UI IV ou IM à la mère au dégagement des épaules ou juste après|6. Bébé tonique, qui crie, FC > 100 : clamper le cordon après 60 s|7. Bébé qui ne respire pas : clamper < 30 s, 5 insufflations à l'air (≥ 32 SA), puis 30/min (fiche pd_nouveau_ne)|8. FC < 60 après 30 s de ventilation efficace : massage 3 pour 1, O2 100 %|9. Délivrance : attendre, ne pas tirer ; garder le placenta ; mesurer le saignement",
  p:"Procidence du cordon : main dans le vagin pour refouler la présentation, genu-pectoral, transport immédiat|Épaules bloquées : McRoberts + pression sus-pubienne|Siège : ne pas tirer, ne pas toucher avant les omoplates|Hypothermie du bébé",
@@ -206,7 +207,7 @@ const DEPART=[
  o:"Maternité adaptée au terme (niveau 3 si < 32 SA), mère et enfant ensemble, peau à peau|Nouveau-né réanimé : SMUR pédiatrique et réanimation néonatale",
  r:["ch_accouchement","pd_nouveau_ne","ch_hpp"]},
 
-{id:"gross",c:"Obstétrique",t:"Femme enceinte ou post-partum : hémorragie, convulsion",
+{id:"gross",n:"Laisser la patiente à plat dos après 20 SA|Toucher vaginal devant un saignement du 2e ou 3e trimestre|Estimer le saignement à l'œil : utiliser un sac gradué|Traiter une éclampsie par benzodiazépine seule",c:"Obstétrique",t:"Femme enceinte ou post-partum : hémorragie, convulsion",
  a:"Demander : terme ou jours depuis l'accouchement, HTA, saignement, douleur|Prendre : ocytocine, magnésium, acide tranexamique, réchauffeur",
  s:"1. Utérus au-dessus de l'ombilic : décubitus latéral gauche|2. O2, 2 VVP de gros calibre, scope, PA, écho|3. Hémorragie du post-partum : massage utérin, vessie vide, ocytocine 5-10 UI IV lente puis 5-10 UI/h|4. Acide tranexamique 1 g IV en 10-20 min, dans les 3 h|5. Hémorragie avant l'accouchement : PAS de toucher vaginal, transport rapide|6. Éclampsie : sulfate de magnésium 4 g IV en 20 min puis 1 g/h ; récidive : 2 g|7. PA ≥ 160/110 : la faire baisser, sans descendre sous 140/90 (fiche ch_preeclampsie)|8. Arrêt : RCP, utérus refoulé à gauche, extraction à discuter tout de suite (fiche ch_acr_grossesse)",
  p:"Choc sans saignement visible : hématome rétroplacentaire, rupture utérine, GEU|PA normale : ne rassure pas, la décompensation est tardive|Surdosage en magnésium : réflexes abolis, bradypnée : gluconate de calcium 1 g IV",
@@ -214,7 +215,7 @@ const DEPART=[
  o:"Maternité avec réanimation adulte et radiologie interventionnelle|GEU instable : bloc le plus proche",
  r:["ch_hpp","ch_eclampsie","ch_preeclampsie","ch_metrorragies_grossesse","ch_geu","ch_acr_grossesse"]},
 
-{id:"pacr",c:"Pédiatrie",t:"Arrêt cardiaque de l'enfant, mort inattendue du nourrisson",
+{id:"pacr",n:"Oublier les 5 insufflations|Calculer une dose de tête|Perdre du temps sur la VVP au lieu de l'IO|Annoncer une cause ou accuser les parents|Laisser les parents seuls",c:"Pédiatrie",t:"Arrêt cardiaque de l'enfant, mort inattendue du nourrisson",
  a:"Régler le poids dans l'appli AVANT d'arriver et préparer les seringues|Demander le SMUR pédiatrique|Prendre : sac pédiatrique, IO, réglette de poids",
  s:"1. Ouvrir les voies aériennes, 5 insufflations avec O2|2. Massage 15 pour 2, 100-120/min, 1/3 du thorax|3. Scope ; IO d'emblée si VVP impossible en quelques minutes|4. Non choquable : adrénaline 10 µg/kg IV ou IO dès que possible, puis toutes les 3-5 min|5. Choquable : choc 4 J/kg ; adrénaline et amiodarone 5 mg/kg après le 3e choc|6. Hypoxie d'abord : la cause la plus fréquente ; glycémie|7. Un soignant dédié aux parents, présence proposée|8. Nourrisson décédé : arrêt expliqué, entretiens séparés, examen complet déshabillé, photos avec accord (fiche pd_min)",
  p:"Erreur de dose : adrénaline = 0,1 mL/kg de la solution à 0,1 mg/mL, double vérification à voix haute|Mort inattendue : transport SYSTÉMATIQUE vers le centre de référence|Lésions ou récit discordant : maltraitance, à transmettre au régulateur",
@@ -222,7 +223,7 @@ const DEPART=[
  o:"RACS : réanimation pédiatrique avec SMUR pédiatrique|Décès de 0 à 2 ans : centre de référence mort inattendue du nourrisson",
  e:["pd_acr"],r:["pd_acr","pd_min","io","pd_poids_doses","pd_maltraitance"]},
 
-{id:"pconv",c:"Pédiatrie",t:"Convulsion de l'enfant",
+{id:"pconv",n:"Donner une benzodiazépine à un enfant qui ne convulse plus|Oublier la dose déjà donnée par les parents|Bain froid|Ponction lombaire ou bilan qui retarde l'antibiotique devant un purpura",c:"Pédiatrie",t:"Convulsion de l'enfant",
  a:"Demander l'heure de début, fièvre, épilepsie, traitement déjà donné (Buccolam, diazépam)|Régler le poids dans l'appli, préparer les seringues",
  s:"1. PLS, O2, aspiration, glycémie, température, chronomètre|2. Déshabiller : purpura, bombement de fontanelle, ecchymoses|3. Crise ≥ 5 min sans VVP : midazolam buccal 2,5 mg (3-12 mois), 5 mg (1-5 ans), 7,5 mg (5-10 ans), 10 mg (≥ 10 ans) ; ou diazépam rectal 0,5 mg/kg (max 10 mg)|4. Avec VVP : midazolam 0,15-0,2 mg/kg IV|5. Toujours en crise 5-10 min après : 2e dose, jamais plus de 2 au total (compter celle des parents)|6. Puis lévétiracétam 40-60 mg/kg IV en 5 min (max 4,5 g)|7. Échec : intubation, réanimation pédiatrique|8. Hypoglycémie : G10 % 2 mL/kg",
  p:"Purpura fébrile : ceftriaxone 50 mg/kg immédiate (max 1 g)|Nourrisson de moins de 1 an, ou pas de réveil : méningite, maltraitance|Dépression respiratoire après la 2e benzodiazépine : ballon prêt",
@@ -230,7 +231,7 @@ const DEPART=[
  o:"Convulsion fébrile simple, réveil complet : urgences pédiatriques|État de mal, 2e ligne, purpura : réanimation pédiatrique",
  e:["eme","hypog"],r:["pd_convulsion","pd_purpura_enfant","pd_poids_doses"]},
 
-{id:"presp",c:"Pédiatrie",t:"Détresse respiratoire de l'enfant",
+{id:"presp",n:"Séparer l'enfant de ses parents ou le faire pleurer|Examiner la gorge devant un stridor avec fièvre|Allonger de force|Prendre une FR qui ralentit pour une amélioration",c:"Pédiatrie",t:"Détresse respiratoire de l'enfant",
  a:"Demander : âge, fièvre, début brutal en mangeant ou en jouant, asthme|Prendre : masques pédiatriques, aérosols, sac pédiatrique, pince de Magill",
  s:"1. Laisser l'enfant dans les bras du parent, position choisie, O2 sans contrainte|2. Écouter : sifflement (asthme, bronchiolite), stridor (laryngite, corps étranger, épiglottite)|3. Asthme : salbutamol nébulisé 2,5 mg (≤ 15 kg) ou 5 mg (> 15 kg), 3 fois en 1 h ; grave : ipratropium ; prednisolone 20 mg (≤ 20 kg) ou 40 mg (> 20 kg)|4. Asthme sans réponse : magnésium 50 mg/kg IV en 20 min (max 2 g), avis réanimation|5. Laryngite : dexaméthasone 0,15 mg/kg ; stridor au repos : adrénaline nébulisée 1 mg|6. Bronchiolite : désobstruction du nez, O2 si SpO2 < 92 %|7. Épiglottite : assis, rien dans la bouche, anesthésiste et ORL prévenus|8. Épuisement, pauses : ventiler au ballon, réanimation pédiatrique",
  p:"Bradypnée, silence, somnolence, bradycardie = arrêt imminent|Début brutal chez un enfant de 1 à 4 ans : corps étranger jusqu'à preuve du contraire|Foie palpable, souffle, sueurs à la tétée : cause cardiaque|Nourrisson < 6 semaines ou ancien prématuré : apnées",
@@ -238,17 +239,17 @@ const DEPART=[
  o:"Signes de gravité, pauses, échec : réanimation pédiatrique (SMUR pédiatrique)|Corps étranger : centre avec endoscopie pédiatrique|Amélioration : urgences pédiatriques",
  r:["pd_detresse_resp","pd_dyspnee_laryngee","pd_corps_etranger_orl","pd_poids_doses"]},
 
-{id:"tih",c:"Transfert",t:"Transfert interhospitalier (TIH)",
+{id:"tih",n:"Accepter sans parler au médecin qui a vu le patient|Partir avec une sonde douteuse ou une VVP unique|Compter l'O2 au plus juste, sans réserve|Purger ou injecter dans la voie des amines",c:"Transfert",t:"Transfert interhospitalier (TIH)",
  a:"Avant de partir : diagnostic, raison du transfert, accord et lit confirmés par le receveur, délai imposé|Demander : ventilation, amines (concentration), abords, isolement infectieux|Calculer l'O2, les batteries et les seringues pour le trajet + réserve",at:"Avant de partir",
  s:"1. Examiner soi-même le patient : ABCDE, constantes, pupilles|2. Corriger AVANT de partir : voies aériennes douteuses, PNO non drainé, PA instable|3. Sonde : repère, ballonnet, fixation ; capnographie branchée|4. Respirateur de transport branché 5-10 min au lit|5. Amines sur une voie dédiée, étiquetée, seringue de relais prête|6. Une VVP libre pour les urgences|7. Sédation-analgésie, réchauffer|8. Dossier, imagerie, ECG, biologie, groupe sanguin, coordonnées de la famille|9. Revérifier sonde, abords et drains après chaque mobilisation",
  p:"Désaturation en route : DOPE (Déplacement, Obstruction, Pneumothorax, Équipement)|Changer la concentration des amines pendant le trajet|Drain clampé : jamais si le patient est ventilé|Partir sans ballon ni aspiration à portée de main",
  b:"Diagnostic, raison du transfert, heure du geste attendu|État au départ : ventilation (mode, FiO2, PEP, EtCO2), PA et amines (débit et concentration), GCS sous sédation|Traitements à risque : thrombolyse, anticoagulant (heure)|Incident pendant le trajet et réponse|Heure d'arrivée estimée|Isolement, allergies",
  o:"Destination confirmée avant le départ ; rappeler le régulateur si aggravation|Transmission au médecin receveur au lit du patient",r:["re_transport_ventile","re_vm_alarmes","re_amines","re_sedation"]},
 
-{id:"novi",c:"Collectif",t:"Nombreuses victimes (NOVI)",
+{id:"novi",n:"S'arrêter sur la première victime avant le message d'ambiance|Envoyer tout le monde à l'hôpital le plus proche|Réanimer un arrêt cardiaque quand les victimes dépassent les moyens|Laisser partir des ambulances sans trace ni destination|Oublier de retrier",c:"Collectif",t:"Nombreuses victimes (NOVI)",
  a:"Tenue, brassard, radio|Demander le point de rassemblement et le risque (explosion, toxique, tir)|Penser NRBC : ne pas entrer sans zonage",at:"Avant d'arriver",
  s:"1. Premier médecin : ne pas soigner, faire le tour|2. Message d'ambiance dans les premières minutes|3. Se présenter au commandant des opérations de secours, choisir avec lui le poste médical|4. Triage START : marche ? respire ? (> 30/min) pouls radial ? obéit ?|5. Seuls gestes pendant le triage : ouvrir les voies aériennes, garrot, PLS|6. UA (EU, U1), UR (U2, U3), impliqués, décédés ; numéroter|7. Évacuer sur décision de la régulation, jamais de façon spontanée|8. Retrier à chaque étape",
- p:"S'arrêter sur la première victime|Envoyer tout le monde à l'hôpital le plus proche|2e danger : 2e explosion, circulation, produit toxique|Impliqués : à recenser, CUMP",
+ p:"2e danger : 2e explosion, circulation, produit toxique|Impliqués : à recenser, CUMP",
  bt:"Message d'ambiance, puis bilan",b:"Qui parle, où (adresse et accès exacts)|Nature de l'événement, heure|Nombre estimé de victimes, dont graves|Risques persistants, zone sécurisée ou non|Moyens demandés : SMUR, VSAV, hélicoptère, plan NOVI|Ensuite : UA / UR / impliqués / décédés, victime par victime, avec besoin de bloc ou de spécialité",
  o:"Répartition décidée par le SAMU selon les places|UA instables vers le bloc en priorité",r:["tr_sse","tr_g_garrot"]}
 ];

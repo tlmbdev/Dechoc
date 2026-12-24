@@ -130,6 +130,7 @@ main{padding:14px 16px;max-width:820px;margin:0 auto}
 .hero button.smt{grid-column:1/-1;min-height:60px;background:light-dark(#0d1b1e,#1f3439);color:#f2f6f7;border-color:light-dark(#0d1b1e,#2c4a50)}.hero button.smt small{color:#cfe0e2}
 .wt.bad{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.wt.def{border-style:dashed;border-color:var(--warn)}
 .wmsg{margin-top:8px;font-size:13px;font-weight:600;color:var(--warn)}.wmsg.bad{color:var(--red)}.wmsg.okw{color:var(--teal)}
+.blk.nof{border-color:var(--red);border-left:4px solid var(--red)}.blk.nof h3{color:light-dark(#c40025,#ff6b81)}
 .blk.sen{border-color:var(--warn);border-left:4px solid var(--warn)}.blk.sen h3{color:var(--warn)}
 .blk.dz .dose{padding:8px 10px;border-radius:10px;background:var(--bg)}.blk.dz .i{font-size:13px}
 .blk.dz h3{display:flex;align-items:center;gap:6px;color:var(--red)}.blk.dz .list{gap:6px}
@@ -650,7 +651,7 @@ PHA.forEach(([n,cl,t,p,ei,ci,an],i)=>F.push({id:"m_"+i,k:"pharma",c:cl.split(" "
 if(typeof SPE!="undefined"){const rep=new Set(SPE_REP);for(let i=F.length-1;i>=0;i--)if(rep.has(F[i].id))F.splice(i,1);SPE.forEach(f=>F.push(f))}
 const PERR=[];
 /* Départ SMUR : motifs de depart.js transformés en fiches (recherche, favoris, liens, doses au poids) */
-if(typeof DEPART!="undefined")DEPART.forEach(x=>F.push({id:"dep_"+x.id,k:"depart",c:x.c,t:x.t,b:[[x.at||"Avant d'arriver",x.a],[x.st||"Sur place, dans l'ordre",x.s],[x.bt||"Au bilan : à dire",x.b],["Demande et orientation",x.o],["À ne pas rater",x.p]]}));
+if(typeof DEPART!="undefined")DEPART.forEach(x=>F.push({id:"dep_"+x.id,k:"depart",c:x.c,t:x.t,b:[[x.at||"Avant d'arriver",x.a],[x.st||"Sur place, dans l'ordre",x.s],["À ne pas faire : erreurs classiques",x.n],[x.bt||"Au bilan : à dire",x.b],["Demande et orientation",x.o],["À ne pas rater",x.p]]}));
 if(typeof PATCH!="undefined"){const gi=id=>F.findIndex(f=>f.id==id);PATCH.forEach((p,n)=>{try{
  if(p.op=="fiche"){const i=gi(p.f.id);i<0?F.push(p.f):F[i]=p.f;return}
  const f=F[gi(p.id)];if(!f){PERR.push([n,"id",p.id]);return}let b=f.b.find(x=>x[0]==p.bloc);
@@ -932,7 +933,7 @@ function lnk(l){const m=l.match(/^(.*?)\s+—\s+(https?:\/\/\S+)\s*$/);
    if(i%2)return `<a href="${esc(seg)}" target="_blank" rel="noopener">${esc(seg.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])}</a>`;
    return esc(seg).replace(/(\bfiches?\s+)?\b([a-z][a-z0-9]*(?:[_-][a-z0-9]+)*)\b/g,(x,pre,id)=>{const f=FID().get(id);
     if(!f||(!pre&&!id.includes("_")))return x;return `${pre||""}<a class="lnk in" href="#" data-o="f:${id}">${esc(f.t)}</a>`})}).join("")}
-function blkHTML([n,txt]){const sen=/^(Appeler|Gravité \/ appeler)/.test(n),src=/^(Sources|Vidéo)/.test(n);return `<div class="blk${sen?" sen":/CAT|Immédiat|Dans l'heure|T0|Induction|Engagement|D'abord|Étapes/.test(n)?" cat":""}${src?" src":""}"><h3>${esc(n)}</h3><ul>${txt.split("|").map(l=>`<li>${lnk(l)}</li>`).join("")}</ul></div>`}
+function blkHTML([n,txt]){const sen=/^(Appeler|Gravité \/ appeler)/.test(n),src=/^(Sources|Vidéo)/.test(n),nof=/^À ne pas faire/.test(n);return `<div class="blk${nof?" nof":sen?" sen":/CAT|Immédiat|Dans l'heure|T0|Induction|Engagement|D'abord|Étapes/.test(n)?" cat":""}${src?" src":""}"><h3>${esc(n)}</h3><ul>${txt.split("|").map(l=>`<li>${lnk(l)}</li>`).join("")}</ul></div>`}
 function openSheet(key){const[t,id]=key.split(":");let h="",title="";
  if(t=="f"){const f=F.find(x=>x.id==id);if(!f)return;cur=f.id;title=f.t;
    h=(f.lvl||f.edn?`<p class="mn">${f.lvl=="avance"?`<span class="lvl av">Avancé</span>`:f.lvl=="base"?`<span class="lvl">Socle</span>`:""}${f.edn?`EDN item ${esc(f.edn.join(", "))}`:""}</p>`:"")+(f.fig?`<div class="fig">${FIG[f.fig]}</div>`:"")+(f.mn?`<p class="mn">${esc(f.mn)}</p>`:"")+(f.rx?`<div class="blk"><pre class="rx" id="rx">${esc(rxText(f))}</pre></div><button class="btn" data-copy>Copier l'ordonnance</button>`:"")
